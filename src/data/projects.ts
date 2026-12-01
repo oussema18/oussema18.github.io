@@ -28,8 +28,8 @@ export const projects: Project[] = [
     category: 'FULL-STACK DEVELOPMENT',
     title: 'Project Canvas',
     description:
-      'Building a cross-platform desktop application that extends Jira with interactive backlog visualization and agile project management features.',
-    tags: ['React', 'TypeScript', 'Electron', 'Jira API'],
+      'A cross-platform desktop app for enhanced visualization and management of Jira projects, with Story Mapping, Backlog management, Epic views and Sprint planning in an intuitive interface that improves on Jira’s native views.',
+    tags: ['TypeScript', 'React', 'Electron', 'Mantine UI', 'Vite', 'TanStack Query'],
   },
   {
     number: '11',

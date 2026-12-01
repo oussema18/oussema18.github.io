@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ComplaintsAgent } from '../components/projects/complaints/ComplaintsAgent'
 import { DataQualityCockpit } from '../components/projects/DataQualityCockpit'
 import { ManGoAgent } from '../components/projects/mango/ManGoAgent'
+import { ProjectCanvas } from '../components/projects/canvas/ProjectCanvas'
 import { ProjectEvidence } from '../components/projects/ProjectEvidence'
 import { ScoreDonut } from '../components/projects/ScoreDonut'
 import { projectDetails } from '../data/projectDetails'
@@ -12,6 +13,7 @@ const projectIllustrations: Partial<Record<string, ComponentType>> = {
   'data-quality-cockpit': DataQualityCockpit,
   'mango-ai-agent': ManGoAgent,
   'complaints-ai-agent': ComplaintsAgent,
+  'project-canvas': ProjectCanvas,
 }
 
 const projectHeaderVisuals: Partial<Record<string, ComponentType>> = {
