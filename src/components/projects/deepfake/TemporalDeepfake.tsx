@@ -4,9 +4,9 @@ import { IdentityConsistency } from './IdentityConsistency'
 const PAPER_URL = 'https://arxiv.org/abs/2311.17088'
 
 const challenges: string[] = [
-  'Most deepfake detectors are trained on examples of known fakes and struggle with new manipulation methods.',
-  'The paper we chose proposes an unsupervised method trained only on real videos, but its code was never released.',
-  'Rebuilding it meant turning equations and short method descriptions into working PyTorch code, with no reference to compare against.',
+  'Deepfake classification only says whether a whole video is fake, even when just a few seconds were manipulated.',
+  'Temporal localization is harder: find the exact segment that was changed, such as a swapped face or an altered sentence.',
+  'The chosen baseline, an unsupervised audio-visual detector trained only on real videos, was published without code, so a large part of the project was reimplementing it from the paper.',
 ]
 
 const pipeline: { title: string; text: string; tone: string }[] = [
@@ -14,6 +14,12 @@ const pipeline: { title: string; text: string; tone: string }[] = [
   { title: 'AdaFace + Transformer', text: 'Per-frame 512-d identity features, aggregated over time', tone: 'border-[#c9d4f3] bg-[#f3f6ff]' },
   { title: 'Audio track', text: 'Mono, resampled to 16 kHz, log-mel spectrogram', tone: 'border-[#c7e3e5] bg-[#f1f9f9]' },
   { title: 'Whisper encoder', text: '1280-d audio features, decoder removed', tone: 'border-[#c7e3e5] bg-[#f1f9f9]' },
+]
+
+const facts = [
+  { label: 'Task', value: 'Deepfake temporal localization' },
+  { label: 'Datasets', value: 'VoxCeleb2 (real videos), LAV-DF and AV-Deepfake1M (segment labels)' },
+  { label: 'Context', value: 'Project Lab Multimodal AI 2024, TU Darmstadt' },
 ]
 
 const contributions: { title: string; summary: string; points: string[] }[] = [
@@ -140,11 +146,20 @@ export function TemporalDeepfake() {
           <a href={PAPER_URL} target="_blank" rel="noreferrer" className="text-[#3458c6] underline underline-offset-4">
             Unsupervised Multimodal Deepfake Detection Using Intra- and Cross-Modal Inconsistencies
           </a>{' '}
-          (Tian et al.) from the paper alone. The idea: in a real video, a person’s{' '}
-          <span className="font-semibold text-[#3458c6]">face identity</span> stays the same over
-          time and matches their <span className="font-semibold text-[#2f7f86]">voice</span>.
-          Deepfakes break one or both, without the detector ever seeing a fake during training.
+          (Tian et al., 2023) and explore whether it can be used for temporal localization. The idea:
+          in a real video, a person’s <span className="font-semibold text-[#3458c6]">face identity</span>{' '}
+          stays the same over time and matches their{' '}
+          <span className="font-semibold text-[#2f7f86]">voice</span>. Because the method scores
+          consistency per time window, the windows where it breaks point to the manipulated segment.
         </p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+          {facts.map((f) => (
+            <li key={f.label} className="rounded-xl border border-[#deded8] bg-white p-4">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a8f8a]">{f.label}</p>
+              <p className="mt-1 text-sm leading-relaxed text-[#585d59]">{f.value}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="df-pipeline" className="mt-12">
