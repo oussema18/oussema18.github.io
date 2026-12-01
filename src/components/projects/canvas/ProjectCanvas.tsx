@@ -40,7 +40,50 @@ const process = [
   { title: 'Final review', text: 'Delivered a working desktop app, documentation and a final presentation.' },
 ]
 
-const technologies = ['TypeScript', 'React', 'Electron', 'Mantine UI', 'Vite', 'TanStack Query', 'Jira REST API', 'Scrum']
+const contributions: { title: string; summary: string; points: string[] }[] = [
+  {
+    title: 'Login & logout',
+    summary: 'Made signing in and out reliable for both Jira providers.',
+    points: [
+      'Error handling for Jira Server login, such as a wrong username or a wrong server URL.',
+      'Logout feature and logout button in the app header, for Jira Server and Jira Cloud.',
+      'Reworked the login code and the provider connection layer after code reviews.',
+    ],
+  },
+  {
+    title: 'Backlog issue cards',
+    summary: 'Designed the issue cards that make up the backlog and sprint lists.',
+    points: [
+      'Styled the issue cards and replaced the original placeholder items.',
+      'Added the scrollbar and the “Drop here” area for drag & drop between columns.',
+      'Showed epic, Jira labels and assignee on each card, from the UI down to the Jira Server and Jira Cloud data layer.',
+    ],
+  },
+  {
+    title: 'Backlog search',
+    summary: 'Built the “Search by issue summary” bar.',
+    points: ['Filters issues across the backlog and every sprint at the same time, while keeping the sprint grouping.'],
+  },
+  {
+    title: 'Issue detail view',
+    summary: 'Built the first version of the detail view that opens when clicking an issue.',
+    points: [
+      'Shows title, description, epic, child issues and comments with avatars.',
+      'Added issue-type icons and the extra Jira Cloud data the view needs.',
+      'Follow-up fixes for scrolling, Jira Cloud responses and the delete-issue alert.',
+    ],
+  },
+  {
+    title: 'Testing & CI',
+    summary: 'Set up automated quality checks for the project.',
+    points: [
+      'Set up Jest with the first unit tests for Jira Cloud login and the login component.',
+      'Added GitHub Actions checks for ESLint, Prettier, type-checking and tests on every pull request.',
+    ],
+  },
+]
+
+const technologies = ['TypeScript', 'React', 'Electron', 'Mantine UI', 'Vite', 'TanStack Query', 'Jira REST API', 'Jest', 'GitHub Actions', 'Scrum']
 
 function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
   return (
@@ -155,6 +198,29 @@ export function ProjectCanvas() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="pc-contributions" className="mt-12">
+        <SectionTitle id="pc-contributions">My Contributions</SectionTitle>
+        <ol className="mt-6 space-y-4">
+          {contributions.map((item, index) => (
+            <li key={item.title} className="rounded-2xl border border-[#deded8] bg-[#f4f3ef] p-5 sm:p-6">
+              <div className="flex gap-4">
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#deded8] bg-white text-sm font-semibold text-[#585d59]"
+                >
+                  {index + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-base font-semibold tracking-tight text-[#585d59]">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#6b706c]">{item.summary}</p>
+                  <Bullets items={item.points} />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section aria-labelledby="pc-team" className="mt-12">
