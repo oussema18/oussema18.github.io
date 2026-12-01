@@ -30,6 +30,7 @@ export const projects: Project[] = [
     description:
       'A cross-platform desktop app for enhanced visualization and management of Jira projects, with Story Mapping, Backlog management, Epic views and Sprint planning in an intuitive interface that improves on Jira’s native views.',
     tags: ['TypeScript', 'React', 'Electron', 'Mantine UI', 'Vite', 'TanStack Query'],
+    repository: 'https://github.com/MaibornWolff/ProjectCanvas',
   },
   {
     number: '11',
