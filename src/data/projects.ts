@@ -49,9 +49,9 @@ export const projects: Project[] = [
     category: 'MULTIMODAL AI',
     title: 'Temporal Deepfake Detection',
     description:
-      'Reimplementing an unreleased paper on unsupervised audio-visual deepfake detection and extending it to temporal localization: finding which segment of a video was manipulated from breaks in face identity and voice consistency.',
-    tags: ['Python', 'PyTorch', 'AdaFace', 'Whisper', 'Contrastive Learning'],
-    repository: 'https://github.com/oussema18/Project-Lab-MAI',
+      'A weakly supervised pipeline that finds which segments of a video were manipulated: first reimplementing an unreleased audio-visual detection paper, then localizing fakes on LAV-DF with LipFD window scores and hysteresis thresholding.',
+    tags: ['Python', 'PyTorch', 'LipFD', 'AdaFace', 'Whisper', 'LAV-DF'],
+    repository: 'https://github.com/OliverGriess/Project-Lab-MAI-Alt',
   },
   {
     number: '06',
