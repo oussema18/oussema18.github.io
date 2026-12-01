@@ -137,6 +137,22 @@ export function TemporalDeepfake() {
       <section aria-labelledby="df-challenge" className="mt-12">
         <SectionTitle id="df-challenge">The Challenge</SectionTitle>
         <Bullets items={challenges} />
+        <figure className="mt-5 overflow-hidden rounded-2xl border border-[#deded8] bg-white p-3 sm:p-5">
+          <img
+            src={`${import.meta.env.BASE_URL}images/deepfake/localization-example.jpg`}
+            alt="Real video saying “Vaccinations are safe!” next to a fake version where only the frames for the changed word are manipulated, saying “Vaccinations are dangerous!”, which flips the sentiment score from 0.44 to −0.48"
+            loading="lazy"
+            className="mx-auto block w-full max-w-2xl"
+          />
+          <figcaption className="mt-3 text-center text-xs leading-relaxed text-[#8a8f8a]">
+            Changing one word flips the meaning of the whole video, while most frames stay real. Figure
+            from the{' '}
+            <a href="https://arxiv.org/abs/2204.06228" target="_blank" rel="noreferrer" className="underline underline-offset-2">
+              LAV-DF paper
+            </a>{' '}
+            (Cai et al., 2022).
+          </figcaption>
+        </figure>
       </section>
 
       <section aria-labelledby="df-goal" className="mt-12">
