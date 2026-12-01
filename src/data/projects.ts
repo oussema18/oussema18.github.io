@@ -49,8 +49,9 @@ export const projects: Project[] = [
     category: 'MULTIMODAL AI',
     title: 'Temporal Deepfake Detection',
     description:
-      'Exploring video manipulation detection through temporal inconsistencies in facial regions and multimodal deep learning techniques.',
-    tags: ['Python', 'PyTorch', 'Computer Vision'],
+      'Reimplementing an unreleased paper on unsupervised audio-visual deepfake detection: AdaFace and Whisper features trained with contrastive losses so that identity and voice stay consistent over time in real videos.',
+    tags: ['Python', 'PyTorch', 'AdaFace', 'Whisper', 'Contrastive Learning'],
+    repository: 'https://github.com/oussema18/Project-Lab-MAI',
   },
   {
     number: '06',

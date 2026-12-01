@@ -4,6 +4,7 @@ import { ComplaintsAgent } from '../components/projects/complaints/ComplaintsAge
 import { DataQualityCockpit } from '../components/projects/DataQualityCockpit'
 import { ManGoAgent } from '../components/projects/mango/ManGoAgent'
 import { ProjectCanvas } from '../components/projects/canvas/ProjectCanvas'
+import { TemporalDeepfake } from '../components/projects/deepfake/TemporalDeepfake'
 import { ProjectEvidence } from '../components/projects/ProjectEvidence'
 import { ScoreDonut } from '../components/projects/ScoreDonut'
 import { projectDetails } from '../data/projectDetails'
@@ -14,6 +15,7 @@ const projectIllustrations: Partial<Record<string, ComponentType>> = {
   'mango-ai-agent': ManGoAgent,
   'complaints-ai-agent': ComplaintsAgent,
   'project-canvas': ProjectCanvas,
+  'deepfake-detection': TemporalDeepfake,
 }
 
 const projectHeaderVisuals: Partial<Record<string, ComponentType>> = {
