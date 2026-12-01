@@ -60,8 +60,9 @@ export const projects: Project[] = [
     category: 'REINFORCEMENT LEARNING',
     title: 'Symbolic Option Learning',
     description:
-      'Exploring temporal abstraction and reusable behaviors in reinforcement learning environments.',
-    tags: ['Python', 'Reinforcement Learning', 'Research'],
+      'Extending interpretable logic RL agents with options, reusable skills that run over many steps, and designing the reward model used to train them on Atari Kangaroo.',
+    tags: ['Python', 'PyTorch', 'Reinforcement Learning', 'Option-Critic', 'PPO'],
+    repository: 'https://github.com/oussema18/Symbolic_Option_Learning',
   },
   {
     number: '07',
