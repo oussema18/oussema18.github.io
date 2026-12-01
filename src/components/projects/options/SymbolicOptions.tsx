@@ -40,6 +40,7 @@ const rewardPoints: string[] = [
   'Positive reward for collecting fruit, so the agent learns to pick up bonuses on its way.',
   'Positive reward for completing a stage, the long-term goal of the game.',
   'Negative reward for dying, so the agent learns to avoid hazards instead of trading lives for progress.',
+  'Trained on HackAtari game variants without enemies (monkeys and thrown coconuts disabled), so the agent could learn to climb and collect before dealing with hazards.',
   'Trained the Kangaroo agent with PPO on this reward.',
 ]
 
