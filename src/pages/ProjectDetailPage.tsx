@@ -6,6 +6,7 @@ import { ManGoAgent } from '../components/projects/mango/ManGoAgent'
 import { ProjectCanvas } from '../components/projects/canvas/ProjectCanvas'
 import { TemporalDeepfake } from '../components/projects/deepfake/TemporalDeepfake'
 import { SymbolicOptions } from '../components/projects/options/SymbolicOptions'
+import { CataractAnomaly } from '../components/projects/cataract/CataractAnomaly'
 import { ProjectEvidence } from '../components/projects/ProjectEvidence'
 import { ScoreDonut } from '../components/projects/ScoreDonut'
 import { projectDetails } from '../data/projectDetails'
@@ -18,6 +19,7 @@ const projectIllustrations: Partial<Record<string, ComponentType>> = {
   'project-canvas': ProjectCanvas,
   'deepfake-detection': TemporalDeepfake,
   'reinforcement-learning': SymbolicOptions,
+  'cataract-anomaly-detection': CataractAnomaly,
 }
 
 const projectHeaderVisuals: Partial<Record<string, ComponentType>> = {

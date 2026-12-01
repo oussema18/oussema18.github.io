@@ -71,8 +71,8 @@ export const projects: Project[] = [
     category: 'MEDICAL COMPUTER VISION',
     title: 'Cataract Surgery Anomaly Detection',
     description:
-      'Investigating frame-level anomaly detection in cataract surgery videos using computer vision techniques.',
-    tags: ['Python', 'Computer Vision', 'Anomaly Detection'],
+      'Detecting rare irregular lens rotation in cataract surgery videos with unsupervised anomaly detection, trained only on regular surgeries to learn temporal regularity.',
+    tags: ['Python', 'PyTorch', 'Anomaly Detection', 'Medical Imaging', 'Video Analysis'],
   },
   {
     number: '08',
