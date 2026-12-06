@@ -49,6 +49,21 @@ export function Hero() {
             See my work
           </a>
           <a
+            href={`${import.meta.env.BASE_URL}cv/Oussama_Masmoudi_CV.pdf`}
+            download="Oussama_Masmoudi_CV.pdf"
+            className="text-[15px] font-semibold underline decoration-[#b9c1ca] decoration-2 underline-offset-[6px] hover:decoration-[#2a47d4]"
+          >
+            Download CV
+          </a>
+          <a
+            href="https://www.linkedin.com/in/oussama-masmoudi-a671441a6"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[15px] font-semibold underline decoration-[#b9c1ca] decoration-2 underline-offset-[6px] hover:decoration-[#2a47d4]"
+          >
+            LinkedIn
+          </a>
+          <a
             href="https://github.com/oussema18"
             target="_blank"
             rel="noopener noreferrer"
