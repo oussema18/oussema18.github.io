@@ -69,7 +69,7 @@ const technologies = ['Palantir Foundry', 'AIP', 'SQL', 'RAG', 'Semantic search'
 
 function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="text-2xl font-semibold tracking-tight text-[#585d59]">
+    <h2 id={id} className="text-2xl font-semibold tracking-tight text-[#16202a]">
       {children}
     </h2>
   )
@@ -79,8 +79,8 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 space-y-1.5">
       {items.map((point) => (
-        <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#6b706c]">
-          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#9a9f9b]" />
+        <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#55606b]">
+          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#7b8591]" />
           <span>{point}</span>
         </li>
       ))}
@@ -98,10 +98,10 @@ export function ManGoAgent() {
 
       <section aria-labelledby="mango-goal" className="mt-12">
         <SectionTitle id="mango-goal">The Goal</SectionTitle>
-        <p className="mt-4 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-4 text-sm leading-relaxed text-[#55606b]">
           A conversational agent that helps employees find and understand controlled quality
           documents and their records. It combines{' '}
-          <span className="font-semibold text-[#3458c6]">structured SQL queries</span> for document
+          <span className="font-semibold text-[#2a47d4]">structured SQL queries</span> for document
           metadata with{' '}
           <span className="font-semibold text-[#2f7f86]">retrieval-augmented generation</span> over
           document contents, and every answer references its sources.
@@ -110,47 +110,47 @@ export function ManGoAgent() {
 
       <section aria-labelledby="mango-architecture" className="mt-12">
         <SectionTitle id="mango-architecture">How it works</SectionTitle>
-        <p className="mt-2 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-2 text-sm leading-relaxed text-[#55606b]">
           The agent reads the question, picks the right tool, and grounds its answer in the records
           it retrieved.
         </p>
-        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#deded8] bg-white">
+        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#d7dce2] bg-white">
           <ManGoArchitecture />
         </figure>
       </section>
 
       <section aria-labelledby="mango-examples" className="mt-12">
         <SectionTitle id="mango-examples">Example use cases</SectionTitle>
-        <p className="mt-2 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-2 text-sm leading-relaxed text-[#55606b]">
           Pick a question to see the tool calls, the retrieved records and the referenced answer.
           Document names and records are fictional examples.
         </p>
-        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#deded8] bg-white">
+        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#d7dce2] bg-white">
           <ManGoChat />
         </figure>
       </section>
 
       <section aria-labelledby="mango-contributions" className="mt-12">
         <SectionTitle id="mango-contributions">My Contributions</SectionTitle>
-        <p className="mt-2 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-2 text-sm leading-relaxed text-[#55606b]">
           I owned the implementation end to end, from data preparation to evaluation.
         </p>
         <ol className="mt-6 space-y-4">
           {contributions.map((item, index) => (
-            <li key={item.title} className="rounded-2xl border border-[#deded8] bg-[#f4f3ef] p-5 sm:p-6">
+            <li key={item.title} className="rounded-2xl border border-[#d7dce2] bg-[#eceff3] p-5 sm:p-6">
               <div className="flex gap-4">
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#deded8] bg-white text-sm font-semibold text-[#585d59]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d7dce2] bg-white text-sm font-semibold text-[#55606b]"
                 >
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold tracking-tight text-[#585d59]">{item.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#6b706c]">{item.summary}</p>
+                  <h3 className="text-base font-semibold tracking-tight text-[#16202a]">{item.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#55606b]">{item.summary}</p>
                   <Bullets items={item.points} />
                   {item.illustration && (
-                    <figure className="mt-4 overflow-hidden rounded-xl border border-[#deded8] bg-white">
+                    <figure className="mt-4 overflow-hidden rounded-xl border border-[#d7dce2] bg-white">
                       {item.illustration}
                     </figure>
                   )}
@@ -165,30 +165,30 @@ export function ManGoAgent() {
         <SectionTitle id="mango-value">Value</SectionTitle>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {values.map((v) => (
-            <li key={v.title} className="rounded-xl border border-[#deded8] bg-white p-4">
-              <h3 className="text-sm font-semibold text-[#585d59]">{v.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[#6b706c]">{v.text}</p>
+            <li key={v.title} className="rounded-xl border border-[#d7dce2] bg-white p-4">
+              <h3 className="text-sm font-semibold text-[#55606b]">{v.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#55606b]">{v.text}</p>
             </li>
           ))}
         </ul>
-        <p className="mt-3 flex items-start gap-2 rounded-lg border-l-2 border-[#3d8b5f] bg-[#f5faf6] px-3 py-2 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-3 flex items-start gap-2 rounded-lg border-l-2 border-[#3d8b5f] bg-[#f5faf6] px-3 py-2 text-sm leading-relaxed text-[#55606b]">
           <span className="mt-1 text-[#3d8b5f]">
             <LockIcon />
           </span>
           <span>
-            <span className="font-semibold text-[#585d59]">Read-only by design: </span>
+            <span className="font-semibold text-[#55606b]">Read-only by design: </span>
             the agent does not modify documents or execute approvals.
           </span>
         </p>
       </section>
 
       <section aria-labelledby="mango-tech" className="mt-12">
-        <h2 id="mango-tech" className="text-sm font-semibold tracking-tight text-[#585d59]">
+        <h2 id="mango-tech" className="text-sm font-semibold tracking-tight text-[#16202a]">
           Technologies
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {technologies.map((t) => (
-            <li key={t} className="rounded-full border border-[#deded8] bg-[#f4f3ef] px-3 py-1 text-xs text-[#585d59]">
+            <li key={t} className="rounded-full border border-[#d7dce2] bg-[#eceff3] px-3 py-1 text-xs text-[#55606b]">
               {t}
             </li>
           ))}

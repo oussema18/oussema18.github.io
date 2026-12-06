@@ -56,11 +56,11 @@ function TraceView({ trace }: { trace: Trace }) {
       <ol className="flex flex-wrap items-center gap-1">
         {trace.steps.map((step, i) => (
           <li key={step.id} className={`flex items-center gap-1 ${FADE_UP}`} style={{ animationDelay: `${i * 200}ms` }}>
-            {i > 0 && <span aria-hidden="true" className="text-[10px] text-[#b5b8b3]">→</span>}
+            {i > 0 && <span aria-hidden="true" className="text-[10px] text-[#b9c1ca]">→</span>}
             <span className="rounded-md border border-[#e3dcf3] bg-[#f7f4fc] px-1.5 py-1 leading-tight">
-              <span className="block text-[8px] font-semibold uppercase tracking-wide text-[#6d4fb3]">{step.type}</span>
-              <span className="block font-mono text-[10px] text-[#585d59]">{step.id}</span>
-              {step.note && <span className="block text-[9px] text-[#8a8f8b]">{step.note}</span>}
+              <span className="block text-[8px] font-semibold text-[#6d4fb3]">{step.type}</span>
+              <span className="block font-mono text-[10px] text-[#55606b]">{step.id}</span>
+              {step.note && <span className="block text-[9px] text-[#7b8591]">{step.note}</span>}
             </span>
           </li>
         ))}
@@ -76,11 +76,11 @@ function TraceView({ trace }: { trace: Trace }) {
           style={{ animationDelay: `${i * 150}ms` }}
         >
           <div className="min-w-0 flex-1">
-            <div className="font-mono text-[10px] font-semibold text-[#2f7f86]">{chunk.ref}</div>
-            <div className="truncate text-[10px] text-[#6b706c]">{chunk.text}</div>
+            <div className="font-mono text-xs font-medium text-[#2f7f86]">{chunk.ref}</div>
+            <div className="truncate text-[10px] text-[#55606b]">{chunk.text}</div>
           </div>
           <div className="w-12 shrink-0 text-right">
-            <div className="text-[10px] font-semibold tabular-nums text-[#585d59]">{chunk.score.toFixed(2)}</div>
+            <div className="text-xs font-medium tabular-nums text-[#55606b]">{chunk.score.toFixed(2)}</div>
             <div className="mt-0.5 h-1 overflow-hidden rounded-full bg-[#dceeee]">
               <div
                 className="h-full origin-left rounded-full bg-[#2f7f86] animate-[dqc-grow_0.8s_ease-out_both]"
@@ -101,22 +101,22 @@ function AnswerList({ uc, visible }: { uc: UseCase; visible: (i: number) => bool
       return (
         <li key={a.title} className={`relative flex gap-2.5 pb-2.5 last:pb-0 ${FADE_UP}`}>
           {i < uc.answer.length - 1 && (
-            <span aria-hidden="true" className="absolute left-[5px] top-3.5 bottom-0 w-px bg-[#deded8]" />
+            <span aria-hidden="true" className="absolute left-[5px] top-3.5 bottom-0 w-px bg-[#d7dce2]" />
           )}
-          <span className="relative mt-1 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[#3458c6] bg-white" />
+          <span className="relative mt-1 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-[#2a47d4] bg-white" />
           <div className="min-w-0">
-            <div className="text-xs font-semibold text-[#585d59]">
+            <div className="text-xs font-semibold text-[#55606b]">
               {a.title}
               <Cites cite={a.cite} />
             </div>
-            {a.meta && <div className="text-[10px] text-[#8a8f8b]">{a.meta}</div>}
+            {a.meta && <div className="text-[10px] text-[#7b8591]">{a.meta}</div>}
           </div>
         </li>
       )
     }
     if (uc.layout === 'steps') {
       return (
-        <li key={a.title} className={`flex gap-2 text-xs leading-relaxed text-[#585d59] ${FADE_UP}`}>
+        <li key={a.title} className={`flex gap-2 text-xs leading-relaxed text-[#55606b] ${FADE_UP}`}>
           <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#eef7f7] text-[9px] font-semibold text-[#2f7f86]">
             {i + 1}
           </span>
@@ -128,13 +128,13 @@ function AnswerList({ uc, visible }: { uc: UseCase; visible: (i: number) => bool
       )
     }
     return (
-      <li key={a.title} className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-[#ecebe6] p-2 ${FADE_UP}`}>
+      <li key={a.title} className={`flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-[#eceff3] p-2 ${FADE_UP}`}>
         <div className="min-w-0 flex-1">
-          <div className="text-xs font-semibold text-[#585d59]">
+          <div className="text-xs font-semibold text-[#55606b]">
             {a.title}
             <Cites cite={a.cite} />
           </div>
-          {a.meta && <div className="text-[10px] text-[#8a8f8b]">{a.meta}</div>}
+          {a.meta && <div className="text-[10px] text-[#7b8591]">{a.meta}</div>}
         </div>
         {a.badge && (
           <span className={`rounded border px-1.5 py-px text-[10px] font-semibold ${toneStyle[a.badge.tone]}`}>
@@ -167,14 +167,14 @@ function ChatRun({ uc, routes, animate, onDone }: { uc: UseCase; routes: RouteSt
   return (
     <div className="space-y-3">
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#3458c6] px-3 py-2 text-xs leading-relaxed text-white">
+        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#2a47d4] px-3 py-2 text-xs leading-relaxed text-white">
           {typed}
           {typing && <span className="ml-0.5 inline-block h-3 w-px animate-pulse bg-white align-middle" />}
         </div>
       </div>
 
       <Reveal show={agentStarted}>
-        <div className="max-w-[96%] rounded-2xl rounded-bl-sm border border-[#deded8] bg-white p-3">
+        <div className="max-w-[96%] rounded-2xl rounded-bl-sm border border-[#d7dce2] bg-white p-3">
           <div className="mb-2 flex items-center gap-2">
             <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${route.chip}`}>
               Route: {route.label}
@@ -187,12 +187,12 @@ function ChatRun({ uc, routes, animate, onDone }: { uc: UseCase; routes: RouteSt
               return (
                 <li
                   key={label}
-                  className={`flex items-center gap-1.5 text-[11px] ${FADE_UP} ${done ? 'text-[#8a8f8b]' : 'text-[#585d59]'}`}
+                  className={`flex items-center gap-1.5 text-[11px] ${FADE_UP} ${done ? 'text-[#7b8591]' : 'text-[#55606b]'}`}
                 >
                   {done ? (
                     <span className="text-[#3d8b5f]">✓</span>
                   ) : (
-                    <span className="h-2.5 w-2.5 animate-spin rounded-full border border-[#3458c6] border-t-transparent" />
+                    <span className="h-2.5 w-2.5 animate-spin rounded-full border border-[#2a47d4] border-t-transparent" />
                   )}
                   {label}
                 </li>
@@ -209,25 +209,25 @@ function ChatRun({ uc, routes, animate, onDone }: { uc: UseCase; routes: RouteSt
               {[0, 1, 2].map((d) => (
                 <span
                   key={d}
-                  className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#c9c9c2]"
+                  className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#b9c1ca]"
                   style={{ animationDelay: `${d * 120}ms` }}
                 />
               ))}
             </div>
           )}
 
-          <Reveal show={t >= tl.answerAt} className="mt-3 border-t border-[#ecebe6] pt-3">
-            <p className="text-xs leading-relaxed text-[#585d59]">{uc.intro}</p>
+          <Reveal show={t >= tl.answerAt} className="mt-3 border-t border-[#eceff3] pt-3">
+            <p className="text-xs leading-relaxed text-[#55606b]">{uc.intro}</p>
             <AnswerList uc={uc} visible={(i) => t >= tl.itemAt[i]} />
           </Reveal>
 
           <Reveal show={t >= tl.sourcesAt} className="mt-3">
-            <div className="text-[10px] font-semibold uppercase tracking-wide text-[#8a8f8b]">Sources</div>
+            <div className="text-xs font-medium text-[#7b8591]">Sources</div>
             <ol className="mt-1 flex flex-wrap gap-1">
               {uc.sources.map((s, i) => (
                 <li
                   key={s}
-                  className="flex items-center gap-1 rounded-md border border-[#ecebe6] bg-[#fafaf8] px-1.5 py-0.5 text-[10px] text-[#6b706c]"
+                  className="flex items-center gap-1 rounded-md border border-[#eceff3] bg-[#f9fafb] px-1.5 py-0.5 text-[10px] text-[#55606b]"
                 >
                   <span className="rounded bg-[#eef1f5] px-1 text-[9px] font-semibold text-[#5b6675]">{i + 1}</span>
                   {s}
@@ -271,17 +271,17 @@ export function AgentDemoChat({ cases: useCases, routes, agentName, avatar, minH
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center gap-2 border-b border-[#ecebe6] px-4 py-2.5">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#3458c6] text-[11px] font-bold text-white">
+      <div className="flex items-center gap-2 border-b border-[#eceff3] px-4 py-2.5">
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#2a47d4] text-[11px] font-bold text-white">
           {avatar}
         </span>
-        <span className="text-xs font-semibold text-[#585d59]">{agentName}</span>
-        <span className="ml-auto flex items-center gap-1 rounded-full border border-[#deded8] px-2 py-0.5 text-[10px] text-[#6b706c]">
+        <span className="text-xs font-semibold text-[#55606b]">{agentName}</span>
+        <span className="ml-auto flex items-center gap-1 rounded-full border border-[#d7dce2] px-2 py-0.5 text-[10px] text-[#55606b]">
           <LockIcon /> read-only
         </span>
       </div>
 
-      <div role="tablist" aria-label="Example questions" className="flex gap-1.5 overflow-x-auto border-b border-[#ecebe6] px-3 py-2">
+      <div role="tablist" aria-label="Example questions" className="flex gap-1.5 overflow-x-auto border-b border-[#eceff3] px-3 py-2">
         {useCases.map((c, i) => {
           const selected = i === active
           return (
@@ -293,8 +293,8 @@ export function AgentDemoChat({ cases: useCases, routes, agentName, avatar, minH
               onClick={() => select(i)}
               className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                 selected
-                  ? 'border-[#3458c6] bg-[#3458c6] text-white'
-                  : 'border-[#deded8] bg-white text-[#6b706c] hover:border-[#aeb5c9]'
+                  ? 'border-[#2a47d4] bg-[#2a47d4] text-white'
+                  : 'border-[#d7dce2] bg-white text-[#55606b] hover:border-[#aeb5c9]'
               }`}
             >
               {c.tab}
@@ -307,16 +307,16 @@ export function AgentDemoChat({ cases: useCases, routes, agentName, avatar, minH
         role="tabpanel"
         aria-label={`${uc.tab}: ${uc.question}`}
         aria-live="polite"
-        className={`${minHeight} bg-[#fafaf8] p-4`}
+        className={`${minHeight} bg-[#f9fafb] p-4`}
       >
         <ChatRun key={`${uc.id}-${run}`} uc={uc} routes={routes} animate={!reducedMotion} onDone={onDone} />
       </div>
 
-      <div className="flex items-center justify-between gap-2 border-t border-[#ecebe6] px-4 py-2 text-[10px] text-[#8a8f8b]">
+      <div className="flex items-center justify-between gap-2 border-t border-[#eceff3] px-4 py-2 text-[10px] text-[#7b8591]">
         <span>{auto && !reducedMotion ? 'Auto-playing all examples · pick one to explore' : 'Pick another example above'}</span>
         <span className="flex gap-1" aria-hidden="true">
           {useCases.map((c, i) => (
-            <span key={c.id} className={`h-1.5 w-1.5 rounded-full ${i === active ? 'bg-[#3458c6]' : 'bg-[#deded8]'}`} />
+            <span key={c.id} className={`h-1.5 w-1.5 rounded-full ${i === active ? 'bg-[#2a47d4]' : 'bg-[#d7dce2]'}`} />
           ))}
         </span>
       </div>

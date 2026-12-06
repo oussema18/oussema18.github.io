@@ -18,8 +18,8 @@ function App() {
   }, [pathname, hash])
 
   return (
-    <div className="min-h-screen bg-[#f7f7f2] text-[#171717] antialiased">
-      <div className="mx-auto max-w-[1160px] px-6 sm:px-10 lg:px-14">
+    <div className="min-h-screen bg-[#f5f6f8] font-sans text-[#16202a] antialiased">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-10 lg:px-14">
         <Header />
         <main>
           <Routes>

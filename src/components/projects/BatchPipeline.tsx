@@ -96,14 +96,14 @@ export function BatchPipeline() {
               key={batch.name}
               className={`rounded-lg border p-3 transition-all duration-500 ${
                 active
-                  ? 'border-[#3458c6] bg-[#f3f5fc] shadow-sm'
+                  ? 'border-[#2a47d4] bg-[#f3f5fc] shadow-sm'
                   : done
                     ? 'border-[#cfe3d6] bg-[#f5faf6]'
-                    : 'border-[#deded8] bg-[#fafaf8]'
+                    : 'border-[#d7dce2] bg-[#f9fafb]'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#585d59]">{batch.name}</span>
+                <span className="text-xs font-semibold text-[#55606b]">{batch.name}</span>
                 <span
                   className={`text-[11px] font-medium tabular-nums transition-opacity duration-500 ${
                     done ? 'text-[#3d8b5f] opacity-100' : 'opacity-0'
@@ -119,8 +119,8 @@ export function BatchPipeline() {
                     key={ds}
                     className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 font-mono text-[10px] transition-all duration-500 ${
                       loaded
-                        ? 'border-[#3458c6]/40 bg-white text-[#3458c6]'
-                        : 'border-[#deded8] bg-white text-[#8a8f8b]'
+                        ? 'border-[#2a47d4]/40 bg-white text-[#2a47d4]'
+                        : 'border-[#d7dce2] bg-white text-[#7b8591]'
                     }`}
                     style={{ transitionDelay: active ? `${d * 150}ms` : '0ms' }}
                   >
@@ -140,8 +140,8 @@ export function BatchPipeline() {
                         done
                           ? 'bg-[#3d8b5f] text-white'
                           : scoring
-                            ? 'animate-pulse bg-[#3458c6] text-white'
-                            : 'bg-[#ecebe6] text-[#8a8f8b]'
+                            ? 'animate-pulse bg-[#2a47d4] text-white'
+                            : 'bg-[#eceff3] text-[#7b8591]'
                       }`}
                       style={{ animationDelay: `${r * 120}ms` }}
                     >
@@ -157,7 +157,7 @@ export function BatchPipeline() {
 
       {/* Memory gauges */}
       <div className="mt-5 space-y-3">
-        <div className="text-[11px] font-semibold uppercase tracking-wide text-[#8a8f8b]">Memory usage</div>
+        <div className="text-xs font-medium text-[#7b8591]">Memory usage</div>
         <Gauge label="Batched" value={memory} tone="ok" />
         <Gauge label="All datasets at once" value={ALL_AT_ONCE} tone="over" />
       </div>
@@ -169,7 +169,7 @@ export function BatchPipeline() {
             <span
               key={b.name}
               className={`h-1.5 rounded-full transition-all duration-700 ${
-                merging ? 'w-10 bg-[#3d8b5f]' : batchState(i) === 'done' ? 'w-6 bg-[#cfe3d6]' : 'w-6 bg-[#ecebe6]'
+                merging ? 'w-10 bg-[#3d8b5f]' : batchState(i) === 'done' ? 'w-6 bg-[#cfe3d6]' : 'w-6 bg-[#eceff3]'
               }`}
               style={{ transitionDelay: merging ? `${i * 120}ms` : '0ms' }}
             />
@@ -177,7 +177,7 @@ export function BatchPipeline() {
         </div>
         <span
           aria-hidden="true"
-          className={`text-lg transition-colors duration-500 ${merging ? 'text-[#3d8b5f]' : 'text-[#c9c9c2]'}`}
+          className={`text-lg transition-colors duration-500 ${merging ? 'text-[#3d8b5f]' : 'text-[#b9c1ca]'}`}
         >
           →
         </span>
@@ -187,17 +187,17 @@ export function BatchPipeline() {
               ? 'border-[#3d8b5f] bg-[#f5faf6]'
               : merging
                 ? 'border-[#cfe3d6] bg-white'
-                : 'border-dashed border-[#deded8] bg-white'
+                : 'border-dashed border-[#d7dce2] bg-white'
           }`}
         >
-          <div className="text-xs font-semibold text-[#585d59]">Consolidated score output</div>
-          <div className="mt-1 text-[11px] tabular-nums text-[#6b706c]">
+          <div className="text-xs font-semibold text-[#55606b]">Consolidated score output</div>
+          <div className="mt-1 text-[11px] tabular-nums text-[#55606b]">
             {step.phase === 'output' ? '8 rules · 6 datasets · 3 batches joined' : merging ? 'Joining…' : 'Waiting for batches'}
           </div>
         </div>
       </div>
 
-      <p className="mt-4 min-h-[1.25rem] text-center text-xs text-[#6b706c]" aria-live="off">
+      <p className="mt-4 min-h-[1.25rem] text-center text-xs text-[#55606b]" aria-live="off">
         {caption}
       </p>
     </div>
@@ -211,24 +211,24 @@ function Gauge({ label, value, tone }: { label: string; value: number; tone: 'ok
   return (
     <div>
       <div className="flex items-center justify-between gap-2 text-[11px]">
-        <span className="font-medium text-[#585d59]">{label}</span>
-        <span className={`shrink-0 tabular-nums ${over ? 'text-[#b4483c]' : 'text-[#6b706c]'}`}>
+        <span className="font-medium text-[#55606b]">{label}</span>
+        <span className={`shrink-0 tabular-nums ${over ? 'text-[#b4483c]' : 'text-[#55606b]'}`}>
           {over ? 'Out of memory' : `${value}% of limit`}
         </span>
       </div>
-      <div className="relative mt-1 h-2.5 overflow-hidden rounded-full bg-[#ecebe6]">
+      <div className="relative mt-1 h-2.5 overflow-hidden rounded-full bg-[#eceff3]">
         <div
           className={`h-full rounded-full transition-[width] duration-700 ease-out ${
             over
               ? 'bg-[repeating-linear-gradient(45deg,#d9776b_0_6px,#c85d50_6px_12px)]'
-              : 'bg-[#3458c6]'
+              : 'bg-[#2a47d4]'
           }`}
           style={{ width: `${width}%` }}
         />
-        <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-0.5 bg-[#585d59]" />
+        <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-0.5 bg-[#55606b]" />
       </div>
       {!over && (
-        <div className="relative mt-0.5 h-3 text-[10px] text-[#8a8f8b]">
+        <div className="relative mt-0.5 h-3 text-[10px] text-[#7b8591]">
           <span className="absolute left-1/2 -translate-x-1/2">limit</span>
         </div>
       )}

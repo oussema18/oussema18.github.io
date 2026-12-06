@@ -2,7 +2,7 @@ import { AgentDemoChat } from '../agent/AgentDemoChat'
 import { useCases } from './useCases'
 
 export const routeStyle = {
-  sql: { label: 'Structured SQL', chip: 'border-[#3458c6]/30 bg-[#f3f5fc] text-[#3458c6]' },
+  sql: { label: 'Structured SQL', chip: 'border-[#2a47d4]/30 bg-[#f3f5fc] text-[#2a47d4]' },
   rag: { label: 'Semantic retrieval', chip: 'border-[#2f7f86]/30 bg-[#eef7f7] text-[#2f7f86]' },
 }
 

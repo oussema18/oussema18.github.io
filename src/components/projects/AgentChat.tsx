@@ -111,20 +111,20 @@ export function AgentChat() {
       aria-label="Animation: a user asks the DQC AI Agent for the most critical data quality issues across ERP systems. The agent retrieves the rules and their scores, summarizes quality per ERP system, and returns a prioritized list of issues with a suggested action for each."
     >
       {/* Window header */}
-      <div className="flex items-center gap-2 border-b border-[#ecebe6] px-4 py-2.5">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#3458c6] text-white">
+      <div className="flex items-center gap-2 border-b border-[#eceff3] px-4 py-2.5">
+        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#2a47d4] text-white">
           <SparkIcon />
         </span>
-        <span className="text-xs font-semibold text-[#585d59]">DQC AI Agent</span>
-        <span className="ml-auto flex items-center gap-1 text-[10px] text-[#8a8f8b]">
+        <span className="text-xs font-semibold text-[#55606b]">DQC AI Agent</span>
+        <span className="ml-auto flex items-center gap-1 text-[10px] text-[#7b8591]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#3d8b5f]" /> online
         </span>
       </div>
 
-      <div className="min-h-[58rem] space-y-3 bg-[#fafaf8] p-4 sm:min-h-[35rem]">
+      <div className="min-h-[58rem] space-y-3 bg-[#f9fafb] p-4 sm:min-h-[35rem]">
         {/* User question */}
         <div className="flex justify-end">
-          <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#3458c6] px-3 py-2 text-xs leading-relaxed text-white">
+          <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#2a47d4] px-3 py-2 text-xs leading-relaxed text-white">
             {typed}
             {typing && <span className="ml-0.5 inline-block h-3 w-px animate-pulse bg-white align-middle" />}
           </div>
@@ -132,7 +132,7 @@ export function AgentChat() {
 
         {/* Agent */}
         <Reveal show={agentStarted}>
-          <div className="max-w-[95%] rounded-2xl rounded-bl-sm border border-[#deded8] bg-white p-3">
+          <div className="max-w-[95%] rounded-2xl rounded-bl-sm border border-[#d7dce2] bg-white p-3">
             {/* Tool calls */}
             <ul className="space-y-1">
               {toolSteps.map((label, i) => {
@@ -142,13 +142,13 @@ export function AgentChat() {
                   <li
                     key={label}
                     className={`flex items-center gap-1.5 text-[11px] ${FADE_UP} ${
-                      done ? 'text-[#8a8f8b]' : 'text-[#585d59]'
+                      done ? 'text-[#7b8591]' : 'text-[#55606b]'
                     }`}
                   >
                     {done ? (
                       <span className="text-[#3d8b5f]">✓</span>
                     ) : (
-                      <span className="h-2.5 w-2.5 animate-spin rounded-full border border-[#3458c6] border-t-transparent" />
+                      <span className="h-2.5 w-2.5 animate-spin rounded-full border border-[#2a47d4] border-t-transparent" />
                     )}
                     {label}
                   </li>
@@ -161,7 +161,7 @@ export function AgentChat() {
                 {[0, 1, 2].map((d) => (
                   <span
                     key={d}
-                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#c9c9c2]"
+                    className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#b9c1ca]"
                     style={{ animationDelay: `${d * 120}ms` }}
                   />
                 ))}
@@ -169,8 +169,8 @@ export function AgentChat() {
             )}
 
             {/* Summary across ERP systems */}
-            <Reveal show={t >= SUMMARY_AT} className="mt-3 border-t border-[#ecebe6] pt-3">
-              <p className="text-xs leading-relaxed text-[#585d59]">
+            <Reveal show={t >= SUMMARY_AT} className="mt-3 border-t border-[#eceff3] pt-3">
+              <p className="text-xs leading-relaxed text-[#55606b]">
                 I reviewed <b>128 rules</b> across <b>3 ERP systems</b>. ERP West has the lowest score.
                 Here are the issues to tackle first:
               </p>
@@ -181,18 +181,18 @@ export function AgentChat() {
                     <div
                       key={erp.name}
                       className={`rounded-md border px-2 py-1.5 ${
-                        worst ? 'border-[#f0c7c0] bg-[#fdf5f3]' : 'border-[#ecebe6] bg-[#fafaf8]'
+                        worst ? 'border-[#f0c7c0] bg-[#fdf5f3]' : 'border-[#eceff3] bg-[#f9fafb]'
                       }`}
                     >
                       <div className="flex items-baseline justify-between gap-2 sm:block">
-                        <div className="text-[10px] text-[#8a8f8b]">{erp.name}</div>
+                        <div className="text-[10px] text-[#7b8591]">{erp.name}</div>
                         <div
-                          className={`text-xs font-semibold tabular-nums ${worst ? 'text-[#b4483c]' : 'text-[#585d59]'}`}
+                          className={`text-xs font-semibold tabular-nums ${worst ? 'text-[#b4483c]' : 'text-[#55606b]'}`}
                         >
                           {erp.score.toFixed(1)}%
                         </div>
                       </div>
-                      <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#ecebe6]">
+                      <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#eceff3]">
                         <div
                           className={`h-full origin-left rounded-full animate-[dqc-grow_1s_ease-out_0.3s_both] ${
                             worst ? 'bg-[#c85d50]' : 'bg-[#3d8b5f]'
@@ -211,29 +211,29 @@ export function AgentChat() {
               {issues.map((issue, i) => t >= ISSUE_AT[i] && (
                 <li
                   key={issue.title}
-                  className={`flex gap-2 rounded-lg border border-[#ecebe6] p-2 ${FADE_UP}`}
+                  className={`flex gap-2 rounded-lg border border-[#eceff3] p-2 ${FADE_UP}`}
                 >
-                    <span className="mt-0.5 text-[11px] font-semibold text-[#8a8f8b]">{i + 1}</span>
+                    <span className="mt-0.5 text-xs font-medium text-[#7b8591]">{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`rounded border px-1 py-px text-[9px] font-semibold uppercase tracking-wide ${severityStyle[issue.severity]}`}
+                          className={`rounded border px-1 py-px text-[9px] font-semibold ${severityStyle[issue.severity]}`}
                         >
                           {issue.severity}
                         </span>
-                        <span className="text-xs font-semibold text-[#585d59]">{issue.title}</span>
+                        <span className="text-xs font-semibold text-[#55606b]">{issue.title}</span>
                       </div>
-                      <div className="mt-0.5 text-[10px] text-[#8a8f8b]">
+                      <div className="mt-0.5 text-[10px] text-[#7b8591]">
                         {issue.erp} · {issue.dimension} {issue.score}
                       </div>
-                      <div className="mt-0.5 text-[11px] leading-snug text-[#6b706c]">{issue.advice}</div>
+                      <div className="mt-0.5 text-[11px] leading-snug text-[#55606b]">{issue.advice}</div>
                     </div>
                 </li>
               ))}
             </ol>
 
             <Reveal show={t >= NEXT_AT} className="mt-2">
-              <p className="rounded-md bg-[#f3f5fc] px-2 py-1.5 text-[11px] text-[#3458c6]">
+              <p className="rounded-md bg-[#f3f5fc] px-2 py-1.5 text-[11px] text-[#2a47d4]">
                 <b>Suggested next step:</b> assign issue 1 to the ERP West data steward.
               </p>
             </Reveal>

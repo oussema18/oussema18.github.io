@@ -101,7 +101,7 @@ function ContributionVideo({ src, label }: { src: string; label: string }) {
 
   if (failed) {
     return (
-      <div className="flex aspect-video w-full items-center justify-center text-xs text-[#8a8f8b]">
+      <div className="flex aspect-video w-full items-center justify-center text-xs text-[#7b8591]">
         Demo video coming soon
       </div>
     )
@@ -126,13 +126,13 @@ export function DataQualityCockpit() {
   return (
     <>
       <section aria-labelledby="cockpit-challenge" className="mt-12">
-        <h2 id="cockpit-challenge" className="text-2xl font-semibold tracking-tight text-[#585d59]">
+        <h2 id="cockpit-challenge" className="text-2xl font-semibold tracking-tight text-[#16202a]">
           The Challenge
         </h2>
         <ul className="mt-4 space-y-2">
           {challenges.map((point) => (
-            <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#6b706c]">
-              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#9a9f9b]" />
+            <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#55606b]">
+              <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#7b8591]" />
               <span>{point}</span>
             </li>
           ))}
@@ -140,13 +140,13 @@ export function DataQualityCockpit() {
       </section>
 
       <section aria-labelledby="cockpit-goal" className="mt-12">
-        <h2 id="cockpit-goal" className="text-2xl font-semibold tracking-tight text-[#585d59]">
+        <h2 id="cockpit-goal" className="text-2xl font-semibold tracking-tight text-[#16202a]">
           The Goal
         </h2>
-        <p className="mt-4 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-4 text-sm leading-relaxed text-[#55606b]">
           Build a single catalog of data quality rules, each owned by a{' '}
-          <span className="font-semibold text-[#585d59]">Data Owner</span> and a{' '}
-          <span className="font-semibold text-[#585d59]">Data Steward</span> who are responsible
+          <span className="font-semibold text-[#55606b]">Data Owner</span> and a{' '}
+          <span className="font-semibold text-[#55606b]">Data Steward</span> who are responsible
           for monitoring, visualizing and managing the quality of their assigned data. The Data
           Quality Cockpit dashboard was created to bring these rules, their owners and their scores
           together in one place.
@@ -154,10 +154,10 @@ export function DataQualityCockpit() {
       </section>
 
       <section aria-labelledby="cockpit-preview" className="mt-12">
-        <h2 id="cockpit-preview" className="text-sm font-semibold tracking-tight text-[#585d59]">
+        <h2 id="cockpit-preview" className="text-sm font-semibold tracking-tight text-[#16202a]">
           Cockpit preview
         </h2>
-        <figure className="mt-3 overflow-hidden rounded-2xl border border-[#deded8] bg-[#f4f3ef]">
+        <figure className="mt-3 overflow-hidden rounded-2xl border border-[#d7dce2] bg-[#eceff3]">
           <video
             className="block h-auto w-full"
             src={`${import.meta.env.BASE_URL}images/data-quality-cockpit-loop.mp4`}
@@ -172,10 +172,10 @@ export function DataQualityCockpit() {
       </section>
 
       <section aria-labelledby="cockpit-workflow" className="mt-12">
-        <h2 id="cockpit-workflow" className="text-2xl font-semibold tracking-tight text-[#585d59]">
+        <h2 id="cockpit-workflow" className="text-2xl font-semibold tracking-tight text-[#16202a]">
           Rule Lifecycle
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-2 text-sm leading-relaxed text-[#55606b]">
           Every rule follows the same governed workflow, with a clear owner at each step.
         </p>
         <ol className="mt-6">
@@ -184,25 +184,25 @@ export function DataQualityCockpit() {
               {index < workflow.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-4 top-8 bottom-0 w-px -translate-x-1/2 bg-[#deded8]"
+                  className="absolute left-4 top-8 bottom-0 w-px -translate-x-1/2 bg-[#d7dce2]"
                 />
               )}
               <span
                 aria-hidden="true"
-                className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#deded8] bg-white text-sm font-semibold text-[#585d59]"
+                className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d7dce2] bg-white text-sm font-semibold text-[#55606b]"
               >
                 {index + 1}
               </span>
               <div className="min-w-0 flex-1 pt-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base font-semibold tracking-tight text-[#585d59]">
+                  <h3 className="text-base font-semibold tracking-tight text-[#16202a]">
                     {step.status}
                   </h3>
-                  <span className="rounded-full border border-[#deded8] bg-[#f4f3ef] px-2 py-0.5 text-xs font-medium text-[#6b706c]">
+                  <span className="rounded-full border border-[#d7dce2] bg-[#eceff3] px-2 py-0.5 text-xs font-medium text-[#55606b]">
                     {step.actor}
                   </span>
                 </div>
-                <p className="mt-1 text-sm leading-relaxed text-[#6b706c]">{step.description}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[#55606b]">{step.description}</p>
               </div>
             </li>
           ))}
@@ -212,7 +212,7 @@ export function DataQualityCockpit() {
       <section aria-labelledby="cockpit-contributions" className="mt-12">
         <h2
           id="cockpit-contributions"
-          className="text-2xl font-semibold tracking-tight text-[#585d59]"
+          className="text-2xl font-semibold tracking-tight text-[#16202a]"
         >
           My Contributions
         </h2>
@@ -220,41 +220,41 @@ export function DataQualityCockpit() {
           {contributions.map((item, index) => (
             <li
               key={item.title}
-              className="rounded-2xl border border-[#deded8] bg-[#f4f3ef] p-5 sm:p-6"
+              className="rounded-2xl border border-[#d7dce2] bg-[#eceff3] p-5 sm:p-6"
             >
               <div className="flex gap-4">
                 <span
                   aria-hidden="true"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#deded8] bg-white text-sm font-semibold text-[#585d59]"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d7dce2] bg-white text-sm font-semibold text-[#55606b]"
                 >
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold tracking-tight text-[#585d59]">
+                  <h3 className="text-base font-semibold tracking-tight text-[#16202a]">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#6b706c]">{item.summary}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#55606b]">{item.summary}</p>
                   {item.challenge && (
-                    <p className="mt-3 rounded-lg border-l-2 border-[#c85d50] bg-white/60 px-3 py-2 text-sm leading-relaxed text-[#6b706c]">
-                      <span className="font-semibold text-[#585d59]">Challenge: </span>
+                    <p className="mt-3 rounded-lg border-l-2 border-[#c85d50] bg-white/60 px-3 py-2 text-sm leading-relaxed text-[#55606b]">
+                      <span className="font-semibold text-[#55606b]">Challenge: </span>
                       {item.challenge}
                     </p>
                   )}
                   <ul className="mt-3 space-y-1.5">
                     {item.points.map((point) => (
-                      <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#6b706c]">
-                        <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#9a9f9b]" />
+                      <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#55606b]">
+                        <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#7b8591]" />
                         <span>{point}</span>
                       </li>
                     ))}
                   </ul>
                   {item.illustration && (
-                    <figure className="mt-4 overflow-hidden rounded-xl border border-[#deded8] bg-white">
+                    <figure className="mt-4 overflow-hidden rounded-xl border border-[#d7dce2] bg-white">
                       {item.illustration}
                     </figure>
                   )}
                   {item.videoSrc && (
-                    <figure className="mt-4 overflow-hidden rounded-xl border border-[#deded8] bg-white">
+                    <figure className="mt-4 overflow-hidden rounded-xl border border-[#d7dce2] bg-white">
                       <ContributionVideo src={item.videoSrc} label={item.videoLabel ?? item.title} />
                     </figure>
                   )}

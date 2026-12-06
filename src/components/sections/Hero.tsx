@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { ArrowIcon } from '../ui/ArrowIcon'
 
 type Portrait = 'default' | 'smile' | 'point'
 
@@ -13,53 +12,63 @@ export function Hero() {
   const [isPortraitHovered, setIsPortraitHovered] = useState(false)
   const [isExploreHovered, setIsExploreHovered] = useState(false)
 
-  // Button hover takes priority if both interactions are active.
-  const activePortrait: Portrait = isExploreHovered
-    ? 'point'
-    : isPortraitHovered
-      ? 'smile'
-      : 'default'
+  // Button hover takes priority: the portrait points down at the work.
+  const activePortrait: Portrait = isExploreHovered ? 'point' : isPortraitHovered ? 'smile' : 'default'
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="grid items-center gap-10 py-12 md:py-14 lg:grid-cols-2 lg:gap-12">
-      <div className="flex flex-col items-start">
-        <div className="mb-10 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#66706c]">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[#4e8b67]" />
-          SOFTWARE ENGINEERING x ARTIFICIAL INTELLIGENCE
-        </div>
-
-        <h1 id="hero-title" className="text-[clamp(3.4rem,6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.075em]">
-          Beyond what's<br />
-          <span className="text-[#3458c6]">possible.</span>
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="grid items-end gap-10 pb-12 pt-10 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-14 md:pb-16 md:pt-16"
+    >
+      <div>
+        <h1
+          id="hero-title"
+          className="text-[clamp(3.6rem,10vw,8.5rem)] font-extrabold leading-[0.88] tracking-[-0.045em]"
+        >
+          Oussama
+          <br />
+          Masmoudi
         </h1>
 
-        <p className="mt-9 max-w-[460px] text-lg leading-relaxed text-[#585d59]">
-          I'm Oussama — an AI engineer drawn to challenging problems and creative applications of AI. I believe real innovation isn't just about what 
-          technology can do, but what we imagine doing with it.
+        <p className="mt-10 max-w-[34rem] text-xl leading-[1.5] text-[#55606b]">
+          AI engineer. I’ve built conversational agents and data-quality tools at Merck, Jira
+          integrations at PROSTEP, and research prototypes at TU Darmstadt, from deepfake
+          localization to reinforcement learning.
         </p>
 
-        <a
-          href="#work"
-          onMouseEnter={() => setIsExploreHovered(true)}
-          onMouseLeave={() => setIsExploreHovered(false)}
-          onFocus={() => setIsExploreHovered(true)}
-          onBlur={() => setIsExploreHovered(false)}
-          className="mt-9 inline-flex items-center gap-3 rounded-full bg-[#171717] px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3458c6]"
-        >
-          Explore my work <ArrowIcon />
-        </a>
+        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a
+            href="#work"
+            onMouseEnter={() => setIsExploreHovered(true)}
+            onMouseLeave={() => setIsExploreHovered(false)}
+            onFocus={() => setIsExploreHovered(true)}
+            onBlur={() => setIsExploreHovered(false)}
+            className="rounded-full bg-[#16202a] px-6 py-3 text-[15px] font-semibold text-white hover:bg-[#2a47d4]"
+          >
+            See my work
+          </a>
+          <a
+            href="https://github.com/oussema18"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[15px] font-semibold underline decoration-[#b9c1ca] decoration-2 underline-offset-[6px] hover:decoration-[#2a47d4]"
+          >
+            GitHub
+          </a>
+        </div>
       </div>
 
       <div
-        className="relative w-full max-w-[400px] overflow-hidden rounded-[2rem] bg-[#e9e9e3]"
+        className="relative w-full max-w-[22rem] overflow-hidden rounded-[1.75rem] bg-[#e6e9ee]"
         onMouseEnter={() => setIsPortraitHovered(true)}
         onMouseLeave={() => setIsPortraitHovered(false)}
       >
-        {/* Render all images so transitions are smooth and hover does not require a new image fetch. */}
+        {/* All poses are rendered so the swap is instant. */}
         <img
           src={portraitSources.default}
           alt="Portrait of Oussama Masmoudi"
-          className="h-[360px] w-full object-cover object-top sm:h-[420px] lg:h-[460px]"
+          className="aspect-[4/5] w-full object-cover object-top"
         />
         {(['smile', 'point'] as const).map((pose) => (
           <img
@@ -67,7 +76,9 @@ export function Hero() {
             src={portraitSources[pose]}
             alt=""
             aria-hidden="true"
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-300 motion-reduce:transition-none ${activePortrait === pose ? 'opacity-100' : 'opacity-0'}`}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-200 motion-reduce:transition-none ${
+              activePortrait === pose ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         ))}
       </div>

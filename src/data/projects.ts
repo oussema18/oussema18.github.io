@@ -123,5 +123,6 @@ export const projects: Project[] = [
     description:
       'A project focused on practical software and AI applications, with implementation details to be documented.',
     tags: ['Software Engineering', 'Applied AI'],
+    draft: true,
   },
 ]

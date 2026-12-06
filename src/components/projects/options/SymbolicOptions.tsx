@@ -11,7 +11,7 @@ const hierarchy: { title: string; text: string; tone: string }[] = [
   {
     title: 'Object-centric input',
     text: 'SCoBots / OCAtari extract objects (player, ladders, fruit, enemies) and their positions, optionally through an interpretable concept bottleneck.',
-    tone: 'border-[#deded8] bg-[#f8f8f5]',
+    tone: 'border-[#d7dce2] bg-[#f9fafb]',
   },
   {
     title: 'Meta-policy',
@@ -26,7 +26,7 @@ const hierarchy: { title: string; text: string; tone: string }[] = [
   {
     title: 'Primitive actions',
     text: 'Joystick actions sent to the Atari environment until the option terminates.',
-    tone: 'border-[#deded8] bg-[#f8f8f5]',
+    tone: 'border-[#d7dce2] bg-[#f9fafb]',
   },
 ]
 
@@ -48,7 +48,7 @@ const technologies = ['Python', 'PyTorch', 'Stable-Baselines3', 'PPO', 'Option-C
 
 function SectionTitle({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="text-2xl font-semibold tracking-tight text-[#585d59]">
+    <h2 id={id} className="text-2xl font-semibold tracking-tight text-[#16202a]">
       {children}
     </h2>
   )
@@ -58,8 +58,8 @@ function Bullets({ items }: { items: string[] }) {
   return (
     <ul className="mt-3 space-y-1.5">
       {items.map((point) => (
-        <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#6b706c]">
-          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#9a9f9b]" />
+        <li key={point} className="flex gap-2 text-sm leading-relaxed text-[#55606b]">
+          <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#7b8591]" />
           <span>{point}</span>
         </li>
       ))}
@@ -77,11 +77,11 @@ export function SymbolicOptions() {
 
       <section aria-labelledby="so-goal" className="mt-12">
         <SectionTitle id="so-goal">The Goal</SectionTitle>
-        <p className="mt-4 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-4 text-sm leading-relaxed text-[#55606b]">
           Keep logic agents interpretable on complex tasks through{' '}
           <span className="font-semibold text-[#6d4fb3]">temporal abstraction</span>. Instead of one
           huge policy, the agent learns a few reusable{' '}
-          <span className="font-semibold text-[#3458c6]">options</span>, skills such as “climb” or
+          <span className="font-semibold text-[#2a47d4]">options</span>, skills such as “climb” or
           “collect fruit” that run over many steps. Reading the agent then means reading which skill
           it chose and why, not thousands of single moves. The work builds on the logic-options
           framework from the master thesis “Eyeing the Big Play, Not Just the Moves”.
@@ -90,16 +90,16 @@ export function SymbolicOptions() {
 
       <section aria-labelledby="so-arch" className="mt-12">
         <SectionTitle id="so-arch">Option hierarchy</SectionTitle>
-        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#deded8] bg-white p-4 sm:p-5">
+        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#d7dce2] bg-white p-4 sm:p-5">
           <ol className="space-y-2">
             {hierarchy.map((h, i) => (
               <li key={h.title}>
                 <div className={`rounded-xl border p-3 ${h.tone}`}>
-                  <p className="text-sm font-semibold text-[#3a3f3b]">{h.title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[#6b706c]">{h.text}</p>
+                  <p className="text-sm font-semibold text-[#16202a]">{h.title}</p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[#55606b]">{h.text}</p>
                 </div>
                 {i < hierarchy.length - 1 && (
-                  <div aria-hidden="true" className="py-1 text-center text-[#a3a7a2]">↓</div>
+                  <div aria-hidden="true" className="py-1 text-center text-[#98a1ab]">↓</div>
                 )}
               </li>
             ))}
@@ -107,9 +107,9 @@ export function SymbolicOptions() {
         </figure>
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {features.map((f) => (
-            <li key={f.title} className="rounded-xl border border-[#deded8] bg-white p-4">
-              <h3 className="text-sm font-semibold text-[#585d59]">{f.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[#6b706c]">{f.text}</p>
+            <li key={f.title} className="rounded-xl border border-[#d7dce2] bg-white p-4">
+              <h3 className="text-sm font-semibold text-[#55606b]">{f.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#55606b]">{f.text}</p>
             </li>
           ))}
         </ul>
@@ -117,21 +117,21 @@ export function SymbolicOptions() {
 
       <section aria-labelledby="so-demo" className="mt-12">
         <SectionTitle id="so-demo">Options in action</SectionTitle>
-        <p className="mt-2 text-sm leading-relaxed text-[#6b706c]">
+        <p className="mt-2 text-sm leading-relaxed text-[#55606b]">
           The meta-policy switches between a few skills to climb the level. Play the episode to see
           which option is active and when the reward function pays out; press “Get hit” to see the
           penalty for losing a life.
         </p>
-        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#deded8] bg-white">
+        <figure className="mt-4 overflow-hidden rounded-2xl border border-[#d7dce2] bg-white">
           <OptionsInAction />
         </figure>
       </section>
 
       <section aria-labelledby="so-contributions" className="mt-12">
         <SectionTitle id="so-contributions">My Contribution</SectionTitle>
-        <div className="mt-6 rounded-2xl border border-[#deded8] bg-[#f4f3ef] p-5 sm:p-6">
-          <h3 className="text-base font-semibold tracking-tight text-[#585d59]">Reward model for Kangaroo</h3>
-          <p className="mt-1 text-sm leading-relaxed text-[#6b706c]">
+        <div className="mt-6 rounded-2xl border border-[#d7dce2] bg-[#eceff3] p-5 sm:p-6">
+          <h3 className="text-base font-semibold tracking-tight text-[#16202a]">Reward model for Kangaroo</h3>
+          <p className="mt-1 text-sm leading-relaxed text-[#55606b]">
             Designed the reward function used to train the agent on Atari Kangaroo, turning the
             game’s goals into a signal the agent can learn from.
           </p>
@@ -140,12 +140,12 @@ export function SymbolicOptions() {
       </section>
 
       <section aria-labelledby="so-tech" className="mt-12">
-        <h2 id="so-tech" className="text-sm font-semibold tracking-tight text-[#585d59]">
+        <h2 id="so-tech" className="text-sm font-semibold tracking-tight text-[#16202a]">
           Technologies
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
           {technologies.map((t) => (
-            <li key={t} className="rounded-full border border-[#deded8] bg-[#f4f3ef] px-3 py-1 text-xs text-[#585d59]">
+            <li key={t} className="rounded-full border border-[#d7dce2] bg-[#eceff3] px-3 py-1 text-xs text-[#55606b]">
               {t}
             </li>
           ))}

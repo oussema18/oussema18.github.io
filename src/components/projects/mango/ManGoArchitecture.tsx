@@ -25,7 +25,7 @@ const sourcesUsed: Record<string, string[]> = {
 }
 
 const color = {
-  sql: { stroke: '#3458c6', box: 'border-[#3458c6] bg-[#f3f5fc]', text: 'text-[#3458c6]', chip: 'border-[#3458c6]/40 bg-white text-[#3458c6]' },
+  sql: { stroke: '#2a47d4', box: 'border-[#2a47d4] bg-[#f3f5fc]', text: 'text-[#2a47d4]', chip: 'border-[#2a47d4]/40 bg-white text-[#2a47d4]' },
   rag: { stroke: '#2f7f86', box: 'border-[#2f7f86] bg-[#eef7f7]', text: 'text-[#2f7f86]', chip: 'border-[#2f7f86]/40 bg-white text-[#2f7f86]' },
 }
 
@@ -47,7 +47,7 @@ function Connector({ split, route, active }: { split: boolean; route: Route; act
             key={r}
             d={paths[r]}
             fill="none"
-            stroke={on ? color[r].stroke : '#d6d6cf'}
+            stroke={on ? color[r].stroke : '#d7dce2'}
             strokeWidth={on ? 2 : 1.25}
             strokeDasharray={on ? '4 3' : undefined}
             vectorEffect="non-scaling-stroke"
@@ -63,7 +63,7 @@ function Node({ active, className = '', children }: { active: boolean; className
   return (
     <div
       className={`rounded-xl border px-3 py-2.5 transition-all duration-500 ${
-        active ? `${className} shadow-sm` : 'border-[#deded8] bg-white'
+        active ? `${className} shadow-sm` : 'border-[#d7dce2] bg-white'
       }`}
     >
       {children}
@@ -87,21 +87,21 @@ export function ManGoArchitecture() {
     >
       {/* Question */}
       <div className="flex justify-center">
-        <div key={uc.id} className={`max-w-md rounded-2xl rounded-br-sm bg-[#3458c6] px-3 py-2 text-center text-xs leading-relaxed text-white ${FADE_UP}`}>
+        <div key={uc.id} className={`max-w-md rounded-2xl rounded-br-sm bg-[#2a47d4] px-3 py-2 text-center text-xs leading-relaxed text-white ${FADE_UP}`}>
           “{uc.question}”
         </div>
       </div>
 
-      <div className="mx-auto h-5 w-px bg-[#d6d6cf]" aria-hidden="true">
-        {phase >= 1 && <span className="block h-full w-px bg-[#3458c6]" />}
+      <div className="mx-auto h-5 w-px bg-[#d7dce2]" aria-hidden="true">
+        {phase >= 1 && <span className="block h-full w-px bg-[#2a47d4]" />}
       </div>
 
       {/* Agent */}
       <div className="mx-auto max-w-sm">
-        <Node active={phase >= 1} className="border-[#585d59] bg-[#f4f3ef]">
+        <Node active={phase >= 1} className="border-[#55606b] bg-[#eceff3]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#585d59]">AIP Agent</span>
-            <span className="text-[10px] text-[#8a8f8b]">instructions · tool selection</span>
+            <span className="text-xs font-semibold text-[#55606b]">AIP Agent</span>
+            <span className="text-[10px] text-[#7b8591]">instructions · tool selection</span>
           </div>
           <div className="mt-1 h-4 text-[10px]">
             {phase >= 2 && (
@@ -121,10 +121,10 @@ export function ManGoArchitecture() {
           const on = phase >= 2 && lane.route === uc.route
           return (
             <Node key={lane.route} active={on} className={color[lane.route].box}>
-              <div className={`text-[11px] font-semibold sm:text-xs ${on ? color[lane.route].text : 'text-[#585d59]'}`}>
+              <div className={`text-[11px] font-semibold sm:text-xs ${on ? color[lane.route].text : 'text-[#55606b]'}`}>
                 {lane.title}
               </div>
-              <div className="text-[10px] text-[#8a8f8b]">{lane.tool}</div>
+              <div className="text-[10px] text-[#7b8591]">{lane.tool}</div>
               <div className="mt-2 flex flex-wrap gap-1">
                 {lane.sources.map((s, i) => {
                   const hit = on && phase >= 3 && used.includes(s)
@@ -132,7 +132,7 @@ export function ManGoArchitecture() {
                     <span
                       key={s}
                       className={`rounded border px-1.5 py-0.5 text-[10px] transition-all duration-500 ${
-                        hit ? color[lane.route].chip + ' font-semibold' : 'border-[#e6e6e0] bg-white text-[#8a8f8b]'
+                        hit ? color[lane.route].chip + ' font-semibold' : 'border-[#e6e9ee] bg-white text-[#7b8591]'
                       }`}
                       style={{ transitionDelay: hit ? `${i * 120}ms` : '0ms' }}
                     >
@@ -152,23 +152,23 @@ export function ManGoArchitecture() {
       <div className="mx-auto max-w-md">
         <Node active={phase >= 4} className="border-[#3d8b5f] bg-[#f5faf6]">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#585d59]">Answer with source references</span>
+            <span className="text-xs font-semibold text-[#55606b]">Answer with source references</span>
             {phase >= 4 && <span className={`text-[10px] font-semibold text-[#3d8b5f] ${FADE_UP}`}>✓ verifiable</span>}
           </div>
-          <div className="mt-1 min-h-[2.5rem] text-[11px] leading-snug text-[#6b706c]">
+          <div className="mt-1 min-h-[2.5rem] text-[11px] leading-snug text-[#55606b]">
             {phase >= 4 ? (
               <div key={uc.id} className={FADE_UP}>
                 {uc.intro}
                 <div className="mt-1 flex flex-wrap gap-1">
                   {uc.sources.map((s, i) => (
-                    <span key={s} className="rounded border border-[#e6e6e0] bg-white px-1 text-[9px] text-[#6b706c]">
+                    <span key={s} className="rounded border border-[#e6e9ee] bg-white px-1 text-[9px] text-[#55606b]">
                       [{i + 1}] {s}
                     </span>
                   ))}
                 </div>
               </div>
             ) : (
-              <span className="text-[#b5b8b3]">Waiting for tool results…</span>
+              <span className="text-[#b9c1ca]">Waiting for tool results…</span>
             )}
           </div>
         </Node>

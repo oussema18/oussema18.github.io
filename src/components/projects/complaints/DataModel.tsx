@@ -8,8 +8,8 @@ const nodes: Record<NodeId, { name: string; fields: string[]; accent: string; ri
     name: 'Complaint',
     fields: ['complaint_id', 'issue_category', 'description', 'received_date', 'status'],
     accent: 'bg-[#f3f5fc]',
-    ring: 'border-[#3458c6]',
-    text: 'text-[#3458c6]',
+    ring: 'border-[#2a47d4]',
+    text: 'text-[#2a47d4]',
   },
   capa: {
     name: 'CAPA',
@@ -35,9 +35,9 @@ const nodes: Record<NodeId, { name: string; fields: string[]; accent: string; ri
   records: {
     name: 'Associated records',
     fields: ['record_id', 'record_type', 'reference'],
-    accent: 'bg-[#f4f3ef]',
-    ring: 'border-[#585d59]',
-    text: 'text-[#585d59]',
+    accent: 'bg-[#eceff3]',
+    ring: 'border-[#55606b]',
+    text: 'text-[#55606b]',
   },
 }
 
@@ -106,7 +106,7 @@ function Edge({
   onSelect: () => void
 }) {
   const [a, b] = reverse ? [...link.cardinality].reverse() : link.cardinality
-  const stroke = active ? '#3458c6' : '#cfcfc8'
+  const stroke = active ? '#2a47d4' : '#cfcfc8'
   return (
     <button
       type="button"
@@ -128,8 +128,8 @@ function Edge({
           className={active ? 'animate-[mango-dash_0.8s_linear_infinite]' : ''}
         />
       </svg>
-      <span className={`absolute text-[9px] font-semibold ${active ? 'text-[#3458c6]' : 'text-[#9a9f9b]'} ${vertical ? 'left-[55%] top-0' : 'left-0.5 top-[22%]'}`}>{a}</span>
-      <span className={`absolute text-[9px] font-semibold ${active ? 'text-[#3458c6]' : 'text-[#9a9f9b]'} ${vertical ? 'bottom-0 left-[55%]' : 'right-0.5 top-[22%]'}`}>{b}</span>
+      <span className={`absolute text-[9px] font-semibold ${active ? 'text-[#2a47d4]' : 'text-[#7b8591]'} ${vertical ? 'left-[55%] top-0' : 'left-0.5 top-[22%]'}`}>{a}</span>
+      <span className={`absolute text-[9px] font-semibold ${active ? 'text-[#2a47d4]' : 'text-[#7b8591]'} ${vertical ? 'bottom-0 left-[55%]' : 'right-0.5 top-[22%]'}`}>{b}</span>
     </button>
   )
 }
@@ -141,13 +141,13 @@ function NodeCard({ id, active, onSelect }: { id: NodeId; active: boolean; onSel
       type="button"
       onClick={onSelect}
       className={`h-full w-full rounded-lg border p-2 text-left transition-all duration-500 ${
-        active ? `${n.ring} ${n.accent} shadow-sm` : 'border-[#deded8] bg-white'
+        active ? `${n.ring} ${n.accent} shadow-sm` : 'border-[#d7dce2] bg-white'
       }`}
     >
-      <div className={`text-[11px] font-semibold leading-tight sm:text-xs ${active ? n.text : 'text-[#585d59]'}`}>{n.name}</div>
+      <div className={`text-[11px] font-semibold leading-tight sm:text-xs ${active ? n.text : 'text-[#55606b]'}`}>{n.name}</div>
       <div className="mt-1.5 flex flex-wrap gap-0.5">
         {n.fields.map((f, i) => (
-          <span key={f} className={`rounded bg-[#f4f3ef] px-1 font-mono text-[8px] text-[#8a8f8b] sm:text-[9px] ${i > 2 ? 'hidden sm:inline' : ''}`}>
+          <span key={f} className={`rounded bg-[#eceff3] px-1 font-mono text-[8px] text-[#7b8591] sm:text-[9px] ${i > 2 ? 'hidden sm:inline' : ''}`}>
             {f}
           </span>
         ))}
@@ -200,7 +200,7 @@ export function DataModel() {
         <div />
         <div />
 
-        <div className="flex items-end pr-2 text-[9px] leading-snug text-[#9a9f9b]">
+        <div className="flex items-end pr-2 text-[9px] leading-snug text-[#7b8591]">
           Click an object or a link to explore it.
         </div>
         <div />
@@ -210,21 +210,21 @@ export function DataModel() {
       </div>
 
       {/* Selected link */}
-      <div key={link.id} className={`mt-4 rounded-lg border border-[#ecebe6] bg-[#fafaf8] p-3 ${FADE_UP}`} aria-live="polite">
-        <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#585d59]">
+      <div key={link.id} className={`mt-4 rounded-lg border border-[#eceff3] bg-[#f9fafb] p-3 ${FADE_UP}`} aria-live="polite">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#55606b]">
           <span className={nodes[link.from].text}>{nodes[link.from].name}</span>
-          <span className="rounded-full border border-[#deded8] bg-white px-1.5 py-px text-[10px] font-medium text-[#6b706c]">
+          <span className="rounded-full border border-[#d7dce2] bg-white px-1.5 py-px text-[10px] font-medium text-[#55606b]">
             {link.label} · {link.cardinality[0]}:{link.cardinality[1]}
           </span>
           <span className={nodes[link.to].text}>{nodes[link.to].name}</span>
         </div>
-        <p className="mt-1 text-[11px] leading-relaxed text-[#6b706c]">{link.sentence}</p>
+        <p className="mt-1 text-[11px] leading-relaxed text-[#55606b]">{link.sentence}</p>
         <div className="mt-2 flex flex-wrap items-center gap-1">
-          <span className="text-[9px] font-semibold uppercase tracking-wide text-[#9a9f9b]">Example</span>
+          <span className="text-[9px] font-semibold text-[#7b8591]">Example</span>
           {link.example.from.map((e) => (
             <Chip key={e}>{e}</Chip>
           ))}
-          <span className="text-[10px] text-[#b5b8b3]">→</span>
+          <span className="text-[10px] text-[#b9c1ca]">→</span>
           {link.example.to.map((e) => (
             <Chip key={e}>{e}</Chip>
           ))}
@@ -233,7 +233,7 @@ export function DataModel() {
 
       <div className="mt-2 flex justify-center gap-1" aria-hidden="true">
         {links.map((l, i) => (
-          <span key={l.id} className={`h-1.5 w-1.5 rounded-full ${i === index ? 'bg-[#3458c6]' : 'bg-[#deded8]'}`} />
+          <span key={l.id} className={`h-1.5 w-1.5 rounded-full ${i === index ? 'bg-[#2a47d4]' : 'bg-[#d7dce2]'}`} />
         ))}
       </div>
     </div>
@@ -241,5 +241,5 @@ export function DataModel() {
 }
 
 function Chip({ children }: { children: string }) {
-  return <span className="rounded border border-[#deded8] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#585d59]">{children}</span>
+  return <span className="rounded border border-[#d7dce2] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#55606b]">{children}</span>
 }

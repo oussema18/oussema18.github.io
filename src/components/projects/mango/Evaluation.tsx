@@ -34,7 +34,7 @@ export function Evaluation() {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[32rem] border-separate border-spacing-0 text-left">
           <thead>
-            <tr className="text-[10px] font-semibold uppercase tracking-wide text-[#8a8f8b]">
+            <tr className="text-xs font-medium text-[#7b8591]">
               <th className="pb-2 pr-2 font-semibold">Reference case</th>
               {checks.map((c) => (
                 <th key={c.key} className="w-16 pb-2 text-center font-semibold leading-tight">
@@ -46,9 +46,9 @@ export function Evaluation() {
           <tbody>
             {cases.map((row, r) => (
               <tr key={row.question}>
-                <td className="border-t border-[#ecebe6] py-2 pr-2">
-                  <div className="text-xs text-[#585d59]">{row.question}</div>
-                  <div className="mt-0.5 flex items-center gap-1 text-[10px] text-[#8a8f8b]">
+                <td className="border-t border-[#eceff3] py-2 pr-2">
+                  <div className="text-xs text-[#55606b]">{row.question}</div>
+                  <div className="mt-0.5 flex items-center gap-1 text-[10px] text-[#7b8591]">
                     <span
                       className={`rounded px-1 text-[8px] font-semibold ${
                         row.route === 'RAG' ? 'bg-[#eef7f7] text-[#2f7f86]' : 'bg-[#eef1f5] text-[#5b6675]'
@@ -62,10 +62,10 @@ export function Evaluation() {
                 {checks.map((c, ci) => {
                   const done = r * checks.length + ci < shown
                   return (
-                    <td key={c.key} className="border-t border-[#ecebe6] py-2 text-center">
+                    <td key={c.key} className="border-t border-[#eceff3] py-2 text-center">
                       <span
                         className={`inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] transition-all duration-300 ${
-                          done ? 'scale-100 bg-[#eaf5ee] text-[#2f7a50]' : 'scale-75 bg-[#f1f1ed] text-transparent'
+                          done ? 'scale-100 bg-[#eaf5ee] text-[#2f7a50]' : 'scale-75 bg-[#eceff3] text-transparent'
                         }`}
                       >
                         ✓
@@ -78,7 +78,7 @@ export function Evaluation() {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-[10px] text-[#8a8f8b]">
+      <p className="mt-3 text-[10px] text-[#7b8591]">
         Illustrative reference cases. Retrieval is judged on whether the expected source is found; answers on whether the key facts are correct and referenced.
       </p>
     </div>

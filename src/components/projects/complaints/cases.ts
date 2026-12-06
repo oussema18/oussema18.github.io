@@ -5,7 +5,7 @@ import type { DemoCase } from '../agent/types'
 export type Route = 'filter' | 'links'
 
 export const routeStyle = {
-  filter: { label: 'Object query', chip: 'border-[#3458c6]/30 bg-[#f3f5fc] text-[#3458c6]' },
+  filter: { label: 'Object query', chip: 'border-[#2a47d4]/30 bg-[#f3f5fc] text-[#2a47d4]' },
   links: { label: 'Link traversal', chip: 'border-[#6d4fb3]/30 bg-[#f7f4fc] text-[#6d4fb3]' },
 }
 

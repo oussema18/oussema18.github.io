@@ -9,7 +9,7 @@ export function ProjectEvidence({ items = [] }: { items?: ProjectEvidenceItem[] 
       <ul className="mt-3 space-y-2">
         {items.map(({ label, url }) => (
           <li key={url}>
-            <a href={url} className="text-[#3458c6] underline underline-offset-4">{label}</a>
+            <a href={url} className="text-[#2a47d4] underline underline-offset-4">{label}</a>
           </li>
         ))}
       </ul>

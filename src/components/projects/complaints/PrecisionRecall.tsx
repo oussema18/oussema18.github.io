@@ -50,16 +50,16 @@ const STEP_MS = 5000
 function Metric({ name, value, formula, hint }: { name: string; value: number; formula: string; hint: string }) {
   const pct = Math.round(value * 100)
   return (
-    <div className="rounded-lg border border-[#ecebe6] bg-white p-3">
+    <div className="rounded-lg border border-[#eceff3] bg-white p-3">
       <div className="flex items-baseline justify-between">
-        <span className="text-xs font-semibold text-[#585d59]">{name}</span>
-        <span className="text-lg font-semibold tabular-nums text-[#585d59]">{pct}%</span>
+        <span className="text-xs font-semibold text-[#55606b]">{name}</span>
+        <span className="text-lg font-semibold tabular-nums text-[#55606b]">{pct}%</span>
       </div>
-      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#ecebe6]">
-        <div className="h-full rounded-full bg-[#3458c6] transition-all duration-700" style={{ width: `${pct}%` }} />
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#eceff3]">
+        <div className="h-full rounded-full bg-[#2a47d4] transition-all duration-700" style={{ width: `${pct}%` }} />
       </div>
-      <div className="mt-1.5 font-mono text-[10px] text-[#8a8f8b]">{formula}</div>
-      <div className="mt-0.5 text-[10px] leading-snug text-[#8a8f8b]">{hint}</div>
+      <div className="mt-1.5 font-mono text-[10px] text-[#7b8591]">{formula}</div>
+      <div className="mt-0.5 text-[10px] leading-snug text-[#7b8591]">{hint}</div>
     </div>
   )
 }
@@ -97,7 +97,7 @@ export function PrecisionRecall() {
               setIndex(i)
             }}
             className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-              i === index ? 'border-[#3458c6] bg-[#3458c6] text-white' : 'border-[#deded8] bg-white text-[#6b706c] hover:border-[#aeb5c9]'
+              i === index ? 'border-[#2a47d4] bg-[#2a47d4] text-white' : 'border-[#d7dce2] bg-white text-[#55606b] hover:border-[#aeb5c9]'
             }`}
           >
             Case {i + 1}
@@ -106,7 +106,7 @@ export function PrecisionRecall() {
       </div>
 
       <div key={index} className={FADE_UP} aria-live="polite">
-        <p className="mt-3 text-xs text-[#585d59]">
+        <p className="mt-3 text-xs text-[#55606b]">
           <span className="font-semibold">Reference question: </span>
           {rc.question}
         </p>
@@ -140,7 +140,7 @@ export function PrecisionRecall() {
         </div>
       </div>
 
-      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#8a8f8b]">
+      <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#7b8591]">
         {(Object.keys(outcomeStyle) as Outcome[]).map((o) => (
           <li key={o} className="flex items-center gap-1">
             <span className={`h-1.5 w-1.5 rounded-full ${outcomeStyle[o].dot}`} />
@@ -148,7 +148,7 @@ export function PrecisionRecall() {
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[10px] text-[#8a8f8b]">Illustrative reference cases and values.</p>
+      <p className="mt-2 text-[10px] text-[#7b8591]">Illustrative reference cases and values.</p>
     </div>
   )
 }

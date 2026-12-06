@@ -31,14 +31,14 @@ const ladders: { x: number; from: number; to: number }[] = [
 const eventInfo: Record<Event, { label: string; sign: string; cls: string }> = {
   fruit: { label: 'Fruit collected', sign: '+', cls: 'text-[#2f7f4f] bg-[#dcf3e3]' },
   level: { label: 'Stage completed', sign: '+', cls: 'text-[#2f7f4f] bg-[#dcf3e3]' },
-  death: { label: 'Life lost', sign: '−', cls: 'text-[#b4572e] bg-[#fbe5da]' },
+  death: { label: 'Life lost', sign: '−', cls: 'text-[#c23a5c] bg-[#f8e0e7]' },
 }
 
 const optionColors: Record<string, string> = {
   'Collect fruit': '#2f7f4f',
-  'Go to ladder': '#3458c6',
+  'Go to ladder': '#2a47d4',
   Climb: '#6d4fb3',
-  'Reach the goal': '#b4572e',
+  'Reach the goal': '#c23a5c',
 }
 
 const SPEED = 90 // px per second
@@ -112,14 +112,14 @@ export function OptionsInAction() {
             if (done) reset()
             setPlaying((p) => !p)
           }}
-          className="rounded-full bg-[#3458c6] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#2b4aa8]"
+          className="rounded-full bg-[#2a47d4] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#2038b0]"
         >
           {playing ? 'Pause' : done ? 'Replay' : 'Play episode'}
         </button>
         <button
           type="button"
           onClick={die}
-          className="rounded-full border border-[#e7c2b0] px-4 py-1.5 text-xs font-semibold text-[#b4572e] hover:bg-[#fbe5da]"
+          className="rounded-full border border-[#efc2cf] px-4 py-1.5 text-xs font-semibold text-[#c23a5c] hover:bg-[#f8e0e7]"
         >
           Get hit
         </button>
@@ -129,7 +129,7 @@ export function OptionsInAction() {
             setPlaying(false)
             reset()
           }}
-          className="rounded-full border border-[#deded8] px-4 py-1.5 text-xs text-[#585d59] hover:bg-[#f4f3ef]"
+          className="rounded-full border border-[#d7dce2] px-4 py-1.5 text-xs text-[#55606b] hover:bg-[#eceff3]"
         >
           Reset
         </button>
@@ -137,8 +137,8 @@ export function OptionsInAction() {
 
       <div className="mt-4 grid gap-4 md:grid-cols-[1fr_14rem]">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-xs text-[#6b706c]">
-            <span className="rounded bg-[#f4f3ef] px-2 py-0.5 font-semibold text-[#585d59]">Meta-policy</span>
+          <div className="mb-2 flex items-center gap-2 text-xs text-[#55606b]">
+            <span className="rounded bg-[#eceff3] px-2 py-0.5 font-semibold text-[#55606b]">Meta-policy</span>
             <span aria-hidden="true">→</span>
             <span>active option:</span>
             <span
@@ -148,7 +148,7 @@ export function OptionsInAction() {
               {option}
             </span>
           </div>
-          <svg viewBox="0 0 320 230" className="w-full rounded-xl border border-[#deded8] bg-[#fbfbf8]" role="img" aria-label="Schematic level with four platforms, ladders, fruit and a goal at the top">
+          <svg viewBox="0 0 320 230" className="w-full rounded-xl border border-[#d7dce2] bg-[#f9fafb]" role="img" aria-label="Schematic level with four platforms, ladders, fruit and a goal at the top">
             {FLOORS.map((y) => (
               <rect key={y} x={14} y={y + 6} width={292} height={5} rx={2} fill="#c9c6b8" />
             ))}
@@ -181,29 +181,29 @@ export function OptionsInAction() {
               <circle cx={2.5} cy={-8} r={1.4} fill="#fff" />
             </g>
           </svg>
-          <p className="mt-2 text-[11px] text-[#8a8f8a]">Schematic level for illustration; option names describe the kind of skills the hierarchy learns.</p>
+          <p className="mt-2 text-[11px] text-[#7b8591]">Schematic level for illustration; option names describe the kind of skills the hierarchy learns.</p>
         </div>
 
-        <div className="rounded-xl border border-[#deded8] bg-white p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a8f8a]">Reward signal</p>
+        <div className="rounded-xl border border-[#d7dce2] bg-white p-4">
+          <p className="text-xs font-medium text-[#7b8591]">Reward signal</p>
           <ul className="mt-2 space-y-1 text-xs">
             {(Object.keys(eventInfo) as Event[]).map((e) => (
               <li key={e} className="flex items-center justify-between gap-2">
                 <span className="flex items-center gap-2">
                   <span className={`flex h-5 w-5 items-center justify-center rounded font-bold ${eventInfo[e].cls}`}>{eventInfo[e].sign}</span>
-                  <span className="text-[#585d59]">{eventInfo[e].label}</span>
+                  <span className="text-[#55606b]">{eventInfo[e].label}</span>
                 </span>
-                <span className="tabular-nums text-[#3a3f3b]">{log.filter((x) => x === e).length}×</span>
+                <span className="tabular-nums text-[#16202a]">{log.filter((x) => x === e).length}×</span>
               </li>
             ))}
           </ul>
-          <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a8f8a]">Episode log</p>
+          <p className="mt-4 text-xs font-medium text-[#7b8591]">Episode log</p>
           <ol className="mt-2 max-h-32 space-y-1 overflow-y-auto text-xs" aria-live="polite">
-            {log.length === 0 && <li className="text-[#a3a7a2]">No rewards yet</li>}
+            {log.length === 0 && <li className="text-[#98a1ab]">No rewards yet</li>}
             {log.map((e, i) => (
               <li key={i} className="flex items-center gap-2">
                 <span className={`rounded px-1.5 font-bold ${eventInfo[e].cls}`}>{eventInfo[e].sign}</span>
-                <span className="text-[#585d59]">{eventInfo[e].label}</span>
+                <span className="text-[#55606b]">{eventInfo[e].label}</span>
               </li>
             ))}
           </ol>

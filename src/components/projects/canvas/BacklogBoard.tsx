@@ -39,8 +39,8 @@ const initialOrder: Record<ListId, string[]> = {
 }
 
 const statusStyle: Record<Status, string> = {
-  'To Do': 'bg-[#ecece7] text-[#585d59]',
-  'In Progress': 'bg-[#dfe8ff] text-[#3458c6]',
+  'To Do': 'bg-[#eceff3] text-[#55606b]',
+  'In Progress': 'bg-[#dfe8ff] text-[#2a47d4]',
   Done: 'bg-[#dcf3e3] text-[#2f7f4f]',
 }
 
@@ -94,15 +94,15 @@ export function BacklogBoard() {
         onDragOver={(e) => onDragOver(e, list.id, items.length)}
         onDrop={onDrop}
         className={`rounded-xl border p-3 transition-colors ${
-          over?.list === list.id ? 'border-[#3458c6] bg-[#f3f6ff]' : 'border-[#deded8] bg-[#f8f8f5]'
+          over?.list === list.id ? 'border-[#2a47d4] bg-[#f3f6ff]' : 'border-[#d7dce2] bg-[#f9fafb]'
         }`}
       >
         <div className="mb-2 flex items-center gap-2">
-          <h4 className="text-sm font-semibold text-[#3a3f3b]">{list.title}</h4>
+          <h4 className="text-sm font-semibold text-[#16202a]">{list.title}</h4>
           {list.badge && (
             <span className="rounded bg-[#dcf3e3] px-1.5 py-0.5 text-[9px] font-bold tracking-wider text-[#2f7f4f]">{list.badge}</span>
           )}
-          <span className="ml-auto text-[11px] text-[#8a8f8a]">
+          <span className="ml-auto text-[11px] text-[#7b8591]">
             {items.length} {items.length === 1 ? 'issue' : 'issues'}{list.id !== 'backlog' && ` · ${points(list.id)} pts`}
           </span>
         </div>
@@ -112,7 +112,7 @@ export function BacklogBoard() {
             return (
               <li key={key} onDragOver={(e) => onDragOver(e, list.id, index)}>
                 {over?.list === list.id && over.index === index && dragged !== key && (
-                  <div aria-hidden="true" className="mb-1.5 h-0.5 rounded bg-[#3458c6]" />
+                  <div aria-hidden="true" className="mb-1.5 h-0.5 rounded bg-[#2a47d4]" />
                 )}
                 <button
                   type="button"
@@ -127,14 +127,14 @@ export function BacklogBoard() {
                     setOver(null)
                   }}
                   onClick={() => setOpen(key)}
-                  className={`flex w-full cursor-grab items-center gap-2 rounded-lg border border-[#e4e4de] bg-white px-2.5 py-2 text-left shadow-[0_1px_0_rgba(0,0,0,0.03)] transition hover:border-[#aeb5c9] active:cursor-grabbing ${
+                  className={`flex w-full cursor-grab items-center gap-2 rounded-lg border border-[#d7dce2] bg-white px-2.5 py-2 text-left shadow-[0_1px_0_rgba(0,0,0,0.03)] transition hover:border-[#aeb5c9] active:cursor-grabbing ${
                     dragged === key ? 'opacity-40' : ''
                   }`}
                 >
                   <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-sm bg-[#4bad5f]" />
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[10px] font-medium text-[#3458c6]">{pbi.key}</span>
-                    <span className="block truncate text-xs text-[#3a3f3b]">{pbi.summary}</span>
+                    <span className="block text-[10px] font-medium text-[#2a47d4]">{pbi.key}</span>
+                    <span className="block truncate text-xs text-[#16202a]">{pbi.summary}</span>
                   </span>
                   <span className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] ${statusStyle[pbi.status]}`}>{pbi.status}</span>
                 </button>
@@ -142,7 +142,7 @@ export function BacklogBoard() {
             )
           })}
           {over?.list === list.id && over.index === items.length && (
-            <li aria-hidden="true" className="h-0.5 rounded bg-[#3458c6]" />
+            <li aria-hidden="true" className="h-0.5 rounded bg-[#2a47d4]" />
           )}
         </ul>
       </div>
@@ -152,14 +152,14 @@ export function BacklogBoard() {
   return (
     <div className="relative p-4 sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
-        <p className="text-xs text-[#6b706c]">Drag issues to reorder or plan them into a sprint. Click one for details.</p>
+        <p className="text-xs text-[#55606b]">Drag issues to reorder or plan them into a sprint. Click one for details.</p>
         <button
           type="button"
           onClick={() => {
             setOrder(initialOrder)
             setOpen(null)
           }}
-          className="shrink-0 rounded-full border border-[#deded8] px-3 py-1 text-xs text-[#585d59] hover:bg-[#f4f3ef]"
+          className="shrink-0 rounded-full border border-[#d7dce2] px-3 py-1 text-xs text-[#55606b] hover:bg-[#eceff3]"
         >
           Reset
         </button>
@@ -178,32 +178,32 @@ export function BacklogBoard() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="pbi-title"
-            className="w-full max-w-sm rounded-xl border border-[#deded8] bg-white p-5 shadow-xl"
+            className="w-full max-w-sm rounded-xl border border-[#d7dce2] bg-white p-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-medium text-[#3458c6]">{selected.key}</p>
-                <h4 id="pbi-title" className="mt-0.5 text-base font-semibold text-[#3a3f3b]">{selected.summary}</h4>
+                <p className="text-xs font-medium text-[#2a47d4]">{selected.key}</p>
+                <h4 id="pbi-title" className="mt-0.5 text-base font-semibold text-[#16202a]">{selected.summary}</h4>
               </div>
               <button
                 type="button"
                 aria-label="Close"
                 onClick={() => setOpen(null)}
-                className="rounded p-1 text-[#8a8f8a] hover:bg-[#f4f3ef]"
+                className="rounded p-1 text-[#7b8591] hover:bg-[#eceff3]"
               >
                 ✕
               </button>
             </div>
-            <p className="mt-3 text-sm leading-relaxed text-[#6b706c]">{selected.description}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#55606b]">{selected.description}</p>
             <dl className="mt-4 grid grid-cols-2 gap-y-2 text-xs">
-              <dt className="text-[#8a8f8a]">Status</dt>
+              <dt className="text-[#7b8591]">Status</dt>
               <dd><span className={`rounded px-1.5 py-0.5 ${statusStyle[selected.status]}`}>{selected.status}</span></dd>
-              <dt className="text-[#8a8f8a]">Epic</dt>
-              <dd className="text-[#3a3f3b]">{selected.epic}</dd>
-              <dt className="text-[#8a8f8a]">Story points</dt>
-              <dd className="text-[#3a3f3b]">{selected.points}</dd>
-              <dt className="text-[#8a8f8a]">
+              <dt className="text-[#7b8591]">Epic</dt>
+              <dd className="text-[#16202a]">{selected.epic}</dd>
+              <dt className="text-[#7b8591]">Story points</dt>
+              <dd className="text-[#16202a]">{selected.points}</dd>
+              <dt className="text-[#7b8591]">
                 <label htmlFor="pbi-move">Sprint</label>
               </dt>
               <dd>
@@ -211,7 +211,7 @@ export function BacklogBoard() {
                   id="pbi-move"
                   value={selectedList}
                   onChange={(e) => move(selected.key, e.target.value as ListId, Infinity)}
-                  className="w-full rounded border border-[#deded8] bg-white px-1.5 py-1 text-xs text-[#3a3f3b]"
+                  className="w-full rounded border border-[#d7dce2] bg-white px-1.5 py-1 text-xs text-[#16202a]"
                 >
                   {lists.map((l) => (
                     <option key={l.id} value={l.id}>{l.title}</option>

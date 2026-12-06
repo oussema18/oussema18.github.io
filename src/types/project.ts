@@ -7,6 +7,8 @@ export type Project = {
   description: string
   tags: string[]
   repository?: string
+  /** Hidden from the work index until it has content. */
+  draft?: boolean
 }
 
 export type ProjectEvidenceItem = {
