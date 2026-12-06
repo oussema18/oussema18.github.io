@@ -1,3 +1,11 @@
+type ContactLink = { label: string; value: string; href: string; external?: boolean }
+
+const contactLinks: ContactLink[] = [
+  { label: 'Email', value: 'gib.masmoudi@gmail.com', href: 'mailto:gib.masmoudi@gmail.com' },
+  { label: 'Phone', value: '+49 178 9689044', href: 'tel:+491789689044' },
+  { label: 'GitHub', value: 'github.com/oussema18', href: 'https://github.com/oussema18', external: true },
+]
+
 export function Contact() {
   return (
     <section
@@ -10,16 +18,24 @@ export function Contact() {
       </h2>
       <div>
         <p className="max-w-[30ch] text-[1.45rem] leading-[1.4] tracking-[-0.01em]">
-          Want to talk about a role, a project or AI in general? Reach me through GitHub.
+          Want to talk about a role, a project or AI in general? Email or call me.
         </p>
-        <a
-          href="https://github.com/oussema18"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-block text-[17px] font-semibold underline decoration-[#b9c1ca] decoration-2 underline-offset-[6px] hover:text-[#2a47d4] hover:decoration-[#2a47d4]"
-        >
-          github.com/oussema18
-        </a>
+        <dl className="mt-8 grid max-w-[34rem] grid-cols-[5.5rem_1fr] gap-x-6 gap-y-4 text-[17px]">
+          {contactLinks.map((c) => (
+            <div key={c.label} className="contents">
+              <dt className="text-[#55606b]">{c.label}</dt>
+              <dd className="min-w-0">
+                <a
+                  href={c.href}
+                  {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="break-words font-semibold underline decoration-[#b9c1ca] decoration-2 underline-offset-[6px] hover:text-[#2a47d4] hover:decoration-[#2a47d4]"
+                >
+                  {c.value}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
