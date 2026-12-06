@@ -21,6 +21,18 @@ export function About() {
           explainable AI and dependable applications that people actually use.
         </p>
         <p>
+          My master’s thesis at Fraunhofer LBF became my first paper as first author:{' '}
+          <a
+            href="https://www.kgk-rubberpoint.de/heftarchiv/epaper/6ab4d70b05a83/"
+            target="_blank"
+            rel="noreferrer"
+            className="text-[#16202a] underline decoration-[#b9c1ca] decoration-2 underline-offset-4 hover:text-[#2a47d4] hover:decoration-[#2a47d4]"
+          >
+            Explainable AI for Damage Classification of Elastomers Using Sealing Rings as an Example
+          </a>
+          , published in KGK Kautschuk Gummi Kunststoffe in May 2026.
+        </p>
+        <p>
           <span className="text-[#16202a]">Tools I use most:</span> {skills.join(', ')}.
         </p>
       </div>

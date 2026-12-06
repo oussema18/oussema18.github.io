@@ -84,8 +84,18 @@ export function ProjectDetailPage() {
       {Illustration && <Illustration />}
       {details && (
         <section aria-labelledby="project-focus" className="mt-10 border-t border-[#d7dce2] pt-8">
-          <h2 id="project-focus" className="text-xl font-semibold tracking-tight">Project focus</h2>
-          <p className="mt-3 leading-relaxed text-[#55606b]">{details.focus}</p>
+          <h2 id="project-focus" className="text-2xl font-semibold tracking-tight">About the project</h2>
+          <p className="mt-3 max-w-[65ch] leading-relaxed text-[#55606b]">{details.focus}</p>
+          {details.highlights && (
+            <ul className="mt-5 space-y-2">
+              {details.highlights.map((h) => (
+                <li key={h} className="flex gap-2 leading-relaxed text-[#55606b]">
+                  <span aria-hidden="true" className="mt-[0.7rem] h-1 w-1 shrink-0 rounded-full bg-[#7b8591]" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
       <ProjectEvidence items={details?.evidence} />

@@ -151,6 +151,18 @@ export function DataQualityCockpit() {
           Quality Cockpit dashboard was created to bring these rules, their owners and their scores
           together in one place.
         </p>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+          {[
+            { value: '700+', label: 'quality rules' },
+            { value: '170', label: 'datasets' },
+            { value: '12', label: 'ERP systems, all of them' },
+          ].map((s) => (
+            <li key={s.label} className="rounded-xl border border-[#d7dce2] bg-white px-4 py-3">
+              <span className="block text-2xl font-bold tracking-tight text-[#16202a]">{s.value}</span>
+              <span className="text-sm text-[#55606b]">{s.label}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="cockpit-preview" className="mt-12">

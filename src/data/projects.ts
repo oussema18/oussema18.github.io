@@ -81,8 +81,8 @@ export const projects: Project[] = [
     category: 'EXPLAINABLE AI / RESEARCH',
     title: 'Explainable O-Ring Damage Classification',
     description:
-      'Developing an explainable deep learning approach for image-based damage classification of industrial O-rings.',
-    tags: ['Python', 'Deep Learning', 'XAI', 'Computer Vision'],
+      'My master’s thesis at Fraunhofer LBF: computer vision models that classify damage on industrial O-rings, with explainable AI showing which image regions drive each decision. Published as first author in KGK.',
+    tags: ['Python', 'PyTorch', 'Computer Vision', 'XAI', 'Anomaly Detection'],
   },
   {
     number: '01',
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     category: 'GENERATIVE AI / DATA ENGINEERING',
     title: 'AI-Powered Data Quality Cockpit',
     description:
-      'Converting natural-language data quality requirements into controlled Python validation logic and integrating the results into data quality workflows.',
+      'A cockpit for 700+ data quality rules across 170 datasets and all 12 ERP systems, with generative AI turning natural-language requirements into controlled Python validation logic.',
     tags: ['Python', 'Generative AI', 'Data Engineering'],
   },
   {
@@ -118,11 +118,10 @@ export const projects: Project[] = [
     number: '12',
     slug: 'user-review',
     organization: 'Merck',
-    category: 'SOFTWARE / APPLIED AI',
-    title: 'User Review Project',
+    category: 'DATA / ACCESS GOVERNANCE',
+    title: 'User Periodic Review Dashboard',
     description:
-      'A project focused on practical software and AI applications, with implementation details to be documented.',
-    tags: ['Software Engineering', 'Applied AI'],
-    draft: true,
+      'A dashboard that flags users who are missing required role trainings or permissions, so periodic access reviews start from a clear list of cases.',
+    tags: ['Palantir Foundry', 'Data Pipelines', 'Dashboards'],
   },
 ]

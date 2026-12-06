@@ -18,5 +18,6 @@ export type ProjectEvidenceItem = {
 
 export type ProjectDetails = {
   focus: string
+  highlights?: string[]
   evidence?: ProjectEvidenceItem[]
 }

@@ -5,11 +5,11 @@ export function ProjectEvidence({ items = [] }: { items?: ProjectEvidenceItem[] 
 
   return (
     <section aria-labelledby="project-evidence" className="mt-10">
-      <h2 id="project-evidence" className="text-xl font-semibold tracking-tight">Project evidence</h2>
+      <h2 id="project-evidence" className="text-xl font-semibold tracking-tight">Publication</h2>
       <ul className="mt-3 space-y-2">
         {items.map(({ label, url }) => (
           <li key={url}>
-            <a href={url} className="text-[#2a47d4] underline underline-offset-4">{label}</a>
+            <a href={url} target="_blank" rel="noreferrer" className="text-[#2a47d4] underline underline-offset-4">{label}</a>
           </li>
         ))}
       </ul>
